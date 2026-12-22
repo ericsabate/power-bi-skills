@@ -13,7 +13,7 @@ The original project is never changed. Python 3.9+, no extra packages.
 import argparse, csv, json, pathlib, re, sys, uuid
 LETTERS = re.compile(r'[^\W\d_]{2}'); LIT = re.compile(r'"((?:[^"]|"")*)"')
 SVG = re.compile(r'(?<=>)([^<>]*)(?=<)')
-LABELS = {'text', 'altText', 'tooltip', 'titleText', 'legendTitle', 'axisTitle', 'label'}   # formatting properties that hold visible words
+LABELS = {'text', 'altText', 'tooltip', 'titleText', 'legendTitle', 'axisTitle', 'label', 'displayName'}   # formatting properties that hold visible words
 def words(s): return bool(LETTERS.search(s))
 
 class Texts:
@@ -43,7 +43,7 @@ def dax_literal(s, tr, where):
     head = re.match(r'([^<>]*)(?=</text>)', s)
     if head and words(head[1]): s = tr('data', head[1], where) + s[head.end():]
     s = SVG.sub(lambda m: tr('data', m[1], where) if words(m[1]) else m[0], s)
-    tail = re.search(r'<text[^<>]*>([^<>]*)$', s)
+    tail = re.search(r'(?:<text[^<>]*|^[^<>]*)>([^<>]*)$', s)   # the tag may start in the piece before
     if tail and words(tail[1]): s = s[:tail.start(1)] + tr('data', tail[1], where)
     return s
 def quoted(line, f): return LIT.sub(lambda m: '"' + f(m[1].replace('""', '"')).replace('"', '""') + '"', line)

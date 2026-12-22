@@ -94,9 +94,20 @@ class Report:
         self.save(f, idx)
         state = {**{v: {'singleVisual': {}} for v in show}, **{v: {'singleVisual': {'display': {'mode': 'hidden'}}} for v in hide}}
         self.save(self.d / 'bookmarks' / f'{name}.bookmark.json', {'$schema': SC + 'bookmark/2.1.0/schema.json', 'displayName': label, 'name': name,
-            'options': {'targetVisualNames': list(show) + list(hide), 'suppressData': True, 'suppressDisplay': False, 'suppressActiveSection': True, 'applyOnlyToTargetVisuals': False},
+            'options': {'targetVisualNames': list(show) + list(hide), 'suppressData': True, 'suppressDisplay': False, 'suppressActiveSection': True, 'applyOnlyToTargetVisuals': True},
             'explorationState': {'version': '1.3', 'activeSection': page, 'sections': {page: {'visualContainers': state}}}})
+    def one_panel(self):
+        """Opening a panel closes the others of the page: menu, filters and help never overlap."""
+        for p in self.pages:
+            layers = [v['name'] for v in self.visuals(p).values() if v.get('isHidden') and v['name'].startswith('nav_')]
+            for f in (self.d / 'bookmarks').glob('nav_*.bookmark.json'):
+                b = self.read(f); x = b['explorationState']
+                if x['activeSection'] != p: continue
+                state = x['sections'][p]['visualContainers']
+                for n in layers: state.setdefault(n, {'singleVisual': {'display': {'mode': 'hidden'}}})
+                b['options']['targetVisualNames'] = list(state); self.save(f, b)
     def finish(self):
+        self.one_panel()
         self.save(self.d / 'report.json', self.report)
         for p, d in self.pages.items():
             if 'visualInteractions' in d:   # one that names a visual that is not on the page stops the page from loading
@@ -211,20 +222,21 @@ def add_drawer(r, page, o, fields, btn, z=40000):
     """A Filters button and a panel that slides over the right side. fields: [(table, column, label)]"""
     W, H = r.pages[page]['width'], r.pages[page]['height']; pw = 300; key = re.sub(r'\W', '', page)[:24]; card, ink, mut = o['card'], o['ink'], o['mut']
     op, cl = f'nav_{key}_filters', f'nav_{key}_filters_close'
-    r.add_image(f'nav_drawer_{H}.svg', f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {pw + 28} {H}"><defs><linearGradient id="s"><stop stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs><rect width="28" height="{H}" fill="url(#s)"/><rect x="28" width="{pw}" height="{H}" fill="{card}"/><text x="52" y="46" font-family="Segoe UI Semibold,Segoe UI,Arial" font-size="20" fill="{ink}">{esc(o["t_filters"])}</text>{icon("close", pw - 20, 28, ink, 22)}</svg>')
+    pic = f'nav_drawer_{H}_{len(fields)}.svg'; names = ''.join(f'<text x="52" y="{94 + i * 78}" font-family="Segoe UI,Arial" font-size="13" fill="{mut}">{esc(l)}</text>' for i, (_, _, l) in enumerate(fields))
+    r.add_image(pic, f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {pw + 28} {H}"><defs><linearGradient id="s"><stop stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs><rect width="28" height="{H}" fill="url(#s)"/><rect x="28" width="{pw}" height="{H}" fill="{card}"/><text x="52" y="46" font-family="Segoe UI Semibold,Segoe UI,Arial" font-size="20" fill="{ink}">{esc(o["t_filters"])}</text>{names}{icon("close", pw - 20, 28, ink, 22)}</svg>')
     r.add_image('nav_filter.svg', f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">{icon("filter", 0, 0, ink)}</svg>')
     x, y, w, h = btn
     button(r, page, 'nav_filterbtn', btn, z, o['t_filters'], link('Bookmark', op, o['t_filters']), ink, card, o['hover'], align='left', pad=40, bold=True)
     picture(r, page, 'nav_filtericon', (x + 14, y + (h - 18) / 2, 18, 18), z + 1, 'nav_filter.svg', '', link('Bookmark', op, o['t_filters']))
-    big = [picture(r, page, 'nav_drawer', (W - pw - 28, 0, pw + 28, H), z + 100, f'nav_drawer_{H}.svg', o['t_filters'], hidden=True),
+    big = [picture(r, page, 'nav_drawer', (W - pw - 28, 0, pw + 28, H), z + 100, pic, o['t_filters'], hidden=True),
            button(r, page, 'nav_drawer_close', (W - 60, 16, 44, 44), z + 101, '', link('Bookmark', cl, o['t_close']), ink, alt=o['t_close'], hidden=True)]
     for i, (t, c, label) in enumerate(fields):
-        big.append(r.add_visual(page, f'nav_f{i + 1}', 'slicer', (W - pw + 12, 76 + i * 78, pw - 36, 70), z + 110 + i,
-            {'data': [{'properties': {'mode': Q('Dropdown')}}], 'header': [{'properties': {'show': L('true'), 'text': Q(label), 'fontColor': C(mut), 'textSize': D(10)}}], 'items': [{'properties': {'fontColor': C(ink), 'background': C(card), 'textSize': D(11)}}], **o.get('defaults', {}).get((t, c), {})},
-            {'general': [{'properties': {'altText': Q(label)}}], 'padding': [{'properties': {k: D(4) for k in ('top', 'bottom', 'left', 'right')}}]}, True,
+        big.append(r.add_visual(page, f'nav_f{i + 1}', 'slicer', (W - pw + 18, 100 + i * 78, pw - 42, 42), z + 110 + i,
+            {'data': [{'properties': {'mode': Q('Dropdown')}}], 'header': [{'properties': {'show': L('false')}}], 'items': [{'properties': {'fontColor': C(ink), 'background': C(card), 'textSize': D(11)}}], **o.get('defaults', {}).get((t, c), {})},
+            {'general': [{'properties': {'altText': Q(label)}}]}, True,
             {'queryState': {'Values': {'projections': [{'field': {'Column': {'Expression': {'SourceRef': {'Entity': t}}, 'Property': c}}, 'queryRef': f'{t}.{c}', 'nativeQueryRef': c, 'active': True}]}}},
             {'syncGroup': {'groupName': f'nav_{t}_{c}', 'fieldChanges': True, 'filterChanges': True}}))
-    big.append(button(r, page, 'nav_clear', (W - pw + 12, H - 64, pw - 36, 40), z + 190, o['t_clear'], link('ClearAllSlicers', tip=o['t_clear']), ink, o['line'], o['hover'], hidden=True))
+    big.append(button(r, page, 'nav_clear', (W - pw + 24, H - 64, pw - 48, 40), z + 190, o['t_clear'], link('ClearAllSlicers', tip=o['t_clear']), ink, o['line'], o['hover'], hidden=True))
     r.add_bookmark(op, f'{o["t_filters"]}: {r.pages[page]["displayName"]}', page, big, []); r.add_bookmark(cl, f'{o["t_close"]}: {r.pages[page]["displayName"]}', page, [], big)
 
 def make_room(r, page, left, top, foot=0):

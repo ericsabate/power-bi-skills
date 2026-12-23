@@ -9,7 +9,7 @@
     {
       "name": "power-bi-skills",
       "source": "./",
-      "description": "Review a Power BI report, add a navigation menu, prepare the model for AI and translate the report. Works on PBIP projects.",
+      "description": "Review a Power BI report, add a navigation menu, a date table and time measures, prepare the model for AI and translate the report. Works on PBIP projects.",
       "homepage": "https://ericsabate.com/skills.html",
       "license": "MIT",
       "keywords": [
@@ -19,12 +19,15 @@
         "tmdl",
         "dax",
         "fabric",
-        "dashboard"
+        "dashboard",
+        "date-table",
+        "time-intelligence"
       ],
       "skills": [
         "./report-check",
         "./power-bi-navigation",
         "./ai-ready-model",
+        "./power-bi-date-table",
         "./pbip-translate"
       ]
     }

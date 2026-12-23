@@ -1,6 +1,6 @@
 # Power BI skills for AI agents
 
-Four free skills for Claude Code and GitHub Copilot. You ask in plain words, and the agent reviews or changes the files of your report.
+Five free skills for Claude Code and GitHub Copilot. You ask in plain words, and the agent reviews or changes the files of your report.
 
 [Versión en español](README.es.md) · [See them on the website](https://ericsabate.com/skills.html)
 
@@ -11,6 +11,7 @@ Four free skills for Claude Code and GitHub Copilot. You ask in plain words, and
 | [report-check](report-check) | "Review this report before I send it. Start with what is broken." | Lists what is broken, risky or hard to read, and gives a score out of 100. It only reads. |
 | [power-bi-navigation](power-bi-navigation) | "Add a side menu to this report, with a filter panel for region and month." | Adds one of five menus to every page: groups, tree, icons, tabs or dock. It can take it out again and leave the files as they were. |
 | [ai-ready-model](ai-ready-model) | "Is this model ready for Copilot? Fix what is safe and draft the missing descriptions." | Scores the semantic model, hides keys, stops accidental sums and lists what needs a description. |
+| [power-bi-date-table](power-bi-date-table) | "Add a date table with UK holidays and compare sales with last year." | Adds a date table (holidays of ten countries, working days, financial year) joined to your data, and year to date, last year, growth or last 12 months for your measures. |
 | [pbip-translate](pbip-translate) | "Make a Spanish version of this report. Show me the texts before you apply them." | Collects every text in one list and writes a second project in the new language. Tables and measures keep their names. |
 
 ## Install
@@ -26,14 +27,20 @@ Or copy the folder of the skill to `~/.claude/skills/`, or to `.claude/skills/` 
 
 **GitHub Copilot in VS Code:** copy it to `.github/skills/` in your project, or to `~/.copilot/skills/`.
 
-You need Python 3.9 or later and a report saved as a Power BI project (File > Save as > PBIP). Close it in Power BI Desktop and keep a copy before you start.
+You need Python 3.9 or later, Node 18 or later for the date table, and a report saved as a Power BI project (File > Save as > PBIP). Close it in Power BI Desktop and keep a copy before you start.
 
 ## What was tested
 
-- Power BI Desktop 2.151 on Windows, with the files checked against the public Microsoft schemas.
+- The other four in Power BI Desktop 2.151 on Windows, with the files checked against the public Microsoft schemas.
 - Adding and removing each of the five menus gave back exactly the same files.
 - report-check gave 52 out of 100 to a crowded first draft and 100 to its remodelled version. The score is a yardstick of the skill, not a Microsoft metric, and it can't tell if your numbers are right.
 - Buttons were checked in the files and in Desktop, not in the Power BI service.
+
+- power-bi-date-table was compared with Power BI Desktop 2.161: 14 date tables with 2,922 days each and 80,580 values of time measures, all equal to the ones of the script.
+
+## The same without an agent
+
+These free pages work in the browser: [date table](https://ericsabate.com/power-bi-date-table-generator.html), [time measures](https://ericsabate.com/power-bi-time-intelligence-generator.html), [SVG measures](https://ericsabate.com/power-bi-svg-measure-generator.html) and [themes](https://ericsabate.com/power-bi-theme-generator.html).
 
 ## Want the whole report built?
 

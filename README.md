@@ -2,7 +2,7 @@
 
 Four free skills for Claude Code and GitHub Copilot. You ask in plain words, and the agent reviews or changes the files of your report.
 
-[Versión en español](README.es.md) · [See them on the website](https://ericsabate.github.io/skills.html)
+[Versión en español](README.es.md) · [See them on the website](https://ericsabate.com/skills.html)
 
 ![The same Power BI report before and after adding a menu](img/before-after.jpg)
 
@@ -15,7 +15,14 @@ Four free skills for Claude Code and GitHub Copilot. You ask in plain words, and
 
 ## Install
 
-**Claude Code:** copy the folder of the skill to `~/.claude/skills/`, or to `.claude/skills/` inside your project.
+**Claude Code**, in two lines:
+
+```
+/plugin marketplace add ericsabate/power-bi-skills
+/plugin install power-bi-skills@ericsabate
+```
+
+Or copy the folder of the skill to `~/.claude/skills/`, or to `.claude/skills/` inside your project.
 
 **GitHub Copilot in VS Code:** copy it to `.github/skills/` in your project, or to `~/.copilot/skills/`.
 
@@ -30,7 +37,7 @@ You need Python 3.9 or later and a report saved as a Power BI project (File > Sa
 
 ## Want the whole report built?
 
-Report Studio is the paid one. It builds the pages on your own model: menu, filters, cards, charts, tooltips and a guide. [See a report before and after](https://ericsabate.github.io/skills.html).
+Report Studio is the paid one. It builds the pages on your own model: menu, filters, cards, charts, tooltips and a guide. [See a report before and after](https://ericsabate.com/skills.html).
 
 ## Ideas and problems
 

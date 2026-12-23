@@ -1,0 +1,32 @@
+{
+  "name": "ericsabate",
+  "description": "Skills for Power BI reports and semantic models by Eric Sabaté Muga",
+  "owner": {
+    "name": "Eric Sabaté Muga",
+    "url": "https://ericsabate.com"
+  },
+  "plugins": [
+    {
+      "name": "power-bi-skills",
+      "source": "./",
+      "description": "Review a Power BI report, add a navigation menu, prepare the model for AI and translate the report. Works on PBIP projects.",
+      "homepage": "https://ericsabate.com/skills.html",
+      "license": "MIT",
+      "keywords": [
+        "power-bi",
+        "pbip",
+        "pbir",
+        "tmdl",
+        "dax",
+        "fabric",
+        "dashboard"
+      ],
+      "skills": [
+        "./report-check",
+        "./power-bi-navigation",
+        "./ai-ready-model",
+        "./pbip-translate"
+      ]
+    }
+  ]
+}

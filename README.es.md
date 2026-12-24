@@ -14,6 +14,20 @@ Cinco skills gratis para Codex, Claude Code, GitHub Copilot y otros agentes de I
 | [power-bi-date-table](power-bi-date-table) | "Añade una tabla calendario con festivos de España y compara las ventas con el año anterior." | Añade una tabla calendario (festivos de diez países, días laborables, año fiscal) unida a tus datos, y el acumulado, el año anterior, el crecimiento o los últimos 12 meses de tus medidas. |
 | [pbip-translate](pbip-translate) | "Haz una versión en español de este informe. Enséñame los textos antes de aplicarlos." | Reúne todos los textos en una lista y crea un segundo proyecto en el otro idioma. Tablas y medidas conservan su nombre. |
 
+## Pruébalo en un minuto
+
+[examples/shops](examples/shops) es un informe pequeño con ocho fallos puestos a propósito. ¿Los ves todos?
+
+![Una página con un gráfico roto, dos gráficos montados, un título pálido y un gráfico que se sale](img/example-faults.jpg)
+
+Descarga este repositorio y pasa la revisión. Solo necesita Python:
+
+```
+python report-check/scripts/report_check.py examples/shops
+```
+
+Encuentra los ocho, tres de ellos dentro del modelo, donde la imagen no los enseña. También avisa de cinco gráficos sin texto alternativo. Las respuestas están en [examples](examples/README.md).
+
 ## Instalación
 
 **Codex**, en una terminal:
@@ -60,6 +74,6 @@ Report Studio es la de pago. Monta las páginas sobre tu propio modelo: menú, f
 
 ## Ideas y problemas
 
-[Abre un issue](../../issues) o escríbeme por [LinkedIn](https://www.linkedin.com/in/ericsabate/).
+Si una skill te ha ahorrado tiempo, una estrella ayuda a que la encuentre más gente. Y si ha fallado en algo, me sirve todavía más saberlo: [abre un issue](../../issues) o escríbeme por [LinkedIn](https://www.linkedin.com/in/ericsabate/).
 
 Hecho por Eric Sabaté Muga. Licencia MIT. Power BI es una marca de Microsoft. Este es un proyecto independiente.

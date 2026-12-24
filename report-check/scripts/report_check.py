@@ -8,7 +8,7 @@ Three levels:
   polish    small things that separate a good report from a careful one
 The score is a yardstick of this script, not a Microsoft metric. Python 3.9+, no extra packages.
 """
-import argparse, collections, json, pathlib, re, sys
+import argparse, collections, json, os, pathlib, re, sys
 
 DECOR = {'shape', 'basicShape', 'textbox', 'image', 'actionButton', 'pageNavigator', 'bookmarkNavigator'}
 SLICERS = {'slicer', 'advancedSlicerVisual', 'listSlicer', 'textSlicer'}
@@ -151,11 +151,25 @@ def check_report(root, tables, F):
         pages = [p for p in sorted((base / 'pages').iterdir()) if (p / 'page.json').exists()]
         for p in pages: ids[p.name] = load(p / 'page.json')
         marks = {b.stem.replace('.bookmark', '') for b in (base / 'bookmarks').glob('*.bookmark.json')} if (base / 'bookmarks').exists() else set()
-        for p in pages: check_page(p, ids, marks, tables, own, F, fonts, colours)
+        backs = theme_backs(rep, report)
+        for p in pages: check_page(p, ids, marks, tables, own, F, fonts, colours, backs)
         if len(fonts) > 3: F.add('polish', 'fonts', rep.name, f'uses {len(fonts)} fonts: {", ".join(list(fonts)[:5])}')
         if len(colours) > 24: F.add('polish', 'colours', rep.name, f'has {len(colours)} colours typed by hand. Put them in the theme')
 
-def check_page(p, ids, marks, tables, own, F, fonts, colours):
+def theme_backs(rep, report):
+    """The solid background that the theme gives to each kind of visual. '*' is the one for all."""
+    name = ((report.get('themeCollection') or {}).get('customTheme') or {}).get('name'); f = rep / 'StaticResources' / 'RegisteredResources' / str(name)
+    if not name or not f.is_file(): return {}
+    try: styles = load(f).get('visualStyles') or {}
+    except ValueError: return {}
+    out = {}
+    for kind, s in styles.items():
+        for q in ((s.get('*') or {}).get('background') or []) if isinstance(s, dict) else []:
+            c = ((q.get('color') or {}).get('solid') or {}).get('color')
+            if isinstance(c, str) and HEX.match(c): out[kind] = c if q.get('show', True) and not q.get('transparency') else None
+    return out
+
+def check_page(p, ids, marks, tables, own, F, fonts, colours, backs={}):
     page = ids[p.name]; title = page.get('displayName', p.name); W, H = page.get('width', 1280), page.get('height', 720)
     special = (page.get('pageBinding') or {}).get('type') in ('Tooltip', 'Drillthrough') or page.get('type') in ('Tooltip', 'Drillthrough')
     vis = {}
@@ -196,6 +210,7 @@ def check_page(p, ids, marks, tables, own, F, fonts, colours):
         for node in walk(view):
             if (c := colour(node)): colours[c.upper()] += 1
         back = next((colour(q.get('color')) for q in props(view, 'background') if literal(q.get('show')) != 'false' and colour(q.get('color')) and (literal(q.get('transparency')) or '0') in ('0', '0.0')), None)
+        if not back and kind not in DECOR and not any(props(view, 'background')): back = backs.get(kind, backs.get('*'))   # the theme decides
         if back:
             for q in props(view, 'title', 'subTitle'):
                 if literal(q.get('show')) != 'false' and (c := colour(q.get('fontColor'))) and contrast(c, back) < 4.5: F.add('practice', 'contrast', where, f'its title has a contrast of {contrast(c, back):.1f}. Reach 4.5')
@@ -245,6 +260,8 @@ def main():
     a.add_argument('project', type=pathlib.Path); a.add_argument('--report', type=pathlib.Path); a.add_argument('--json', type=pathlib.Path); a.add_argument('--max', type=int, default=5); x = a.parse_args()
     sys.stdout.reconfigure(encoding='utf-8')
     if not list(x.project.glob('*.Report')): sys.exit('No <name>.Report folder here. Save the file as a Power BI project first: File > Save as > .pbip')
+    if os.name == 'nt' and (long := max((len(os.path.join(d, n)) for d, _, names in os.walk(x.project.resolve()) for n in names), default=0)) > 259:
+        sys.exit(f'The folder is too deep for Windows: one path has {long} characters and the limit is 259. Copy the project to a short folder, such as C:\\reports, and try again')
     F = Findings(); tables, rels, extra = model(x.project)
     if tables: check_model(tables, rels, extra, F)
     check_report(x.project, tables, F); score, text = report(F.rows, x.project.resolve().name, x.max); print(text)

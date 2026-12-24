@@ -1,0 +1,36 @@
+/// One row per store and month. It is joined to the first day of the month. Invented data.
+table Target
+
+	/// First day of the month.
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: Date
+
+	/// Joins with Store.
+	column 'Store key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Store key
+
+	/// Sales you planned.
+	column 'Target amount'
+		dataType: double
+		isHidden
+		formatString: \$#,0.00
+		summarizeBy: none
+		sourceColumn: Target amount
+
+	partition Target = m
+		mode: import
+		source =
+				let
+					// Invented data. Change Source to your own and keep the column names
+					Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("bZdbriUhCEXn0t/cpEB5OJbOnf80OqZLS9z8rhilODzW+fv3jzyiPw//PPyHmLjL8/xSxkIsjrjRaEg7jeKsEjMjNmJVxE5W0CBN78mKuQliofke4EZR0E78MGKtsdXYSYurg1r6lPYGPRipEPeOuBGLIO7EzRFDptsO+kHs5IY0yFIcfWVaCiwkWuBGXtBOHkiVwpAaGSN10oH0jlhXxGMgFuJcSbryHMXpTizFab2qX1ea5UHsZXhxlbm9QUtviIW4Fbhd7WY75gIrjY7U7oqxN+bxIA3ydLGvmL0hlnue+GpCRTqbcCBW4tyy/gYdxc1OGkiDcoHGKg4zxELsxWlowlj1PJAqjUBqFAX1MrigntI8dgcOxHJPgrFCbh3xzLMi1iuh441Ziwfvch6rnM/v42fFzI5YaDYV4EbMivhaKi+d81kQ2/WBL/b8o7w0yFIYaxGKGOKZ6EDcKE0ZXouQOyPWq5B4b0IuArkyzWsTRkqH7KAfxLOgG+J2pWNvwvwtexNyRzynnSL2q+15rcJjytvpHAOxpOK1wzkCaU+FYKd0OGIjtobYz/K1QzpS0J90BOIpHcXpRtGRzqCLw1pjq7GTCtKgls5u6VCkcxky4jnvAnFPimKndBQv5k60QzoG0iBLP9aWjsaIhaQ63c7tZJ90hCDV08HskA5F6mTFDXfESzrkGYiF2BhxI84V/UlHcYlSdXi2oSH2Mry4ynxLR67zLR39QdzuftvW0RpiPcejndZRvOinothnHZFyt60jHLHcE2VZx3iQ9rRw7LSO4g67RtiyDiuiuyfHtg7viIU4GmLowmUd1eE5OQpsp6jaoR2ONChnbmtHnidbO/Is2NrRGXFPC84O7SiutqvftnYE0iA/z37aIQ2xkPTi9MwzI87/C+30Dkds1xdu78g/yyceiW7xSIvlE4+uiGcfdsRzSBeX6FVMh3kY4ivZ2zzS0PzMoxV4FnWB7+mx1SPPzU895EFs11441KO4JP73/u8/", BinaryEncoding.Base64), Compression.Deflate)), {"Date", "Store key", "Target amount"}),
+					Typed = Table.TransformColumnTypes(Source, {{"Date", type date}, {"Store key", Int64.Type}, {"Target amount", type number}}, "en-US")
+				in
+					Typed

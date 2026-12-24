@@ -1,0 +1,32 @@
+/// Where you sell.
+table Store
+
+	/// Key of the store.
+	column 'Store key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Store key
+
+	/// Name of the store.
+	column Store
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Store
+
+	/// Street or shopping centre.
+	column 'Store type'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Store type
+
+	partition Store = m
+		mode: import
+		source =
+				let
+					// Invented data. Change Source to your own and keep the column names
+					Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("dY67CsJAEEV/RW49ja9oncZKEAIpXFKMmyEOjLthWCz8eonYrGB7OedyQlgTWvYolhOD0BUXKRgobAhnHl3Hat0SejZJUT/0Pc+zpmkVJRWXBdgROnmqmVTennBl5ym//ngNoVW7ca60A+HC9qjLjoST+rf392l4Aw==", BinaryEncoding.Base64), Compression.Deflate)), {"Store key", "Store", "Store type"}),
+					Typed = Table.TransformColumnTypes(Source, {{"Store key", Int64.Type}, {"Store", type text}, {"Store type", type text}}, "en-US")
+				in
+					Typed

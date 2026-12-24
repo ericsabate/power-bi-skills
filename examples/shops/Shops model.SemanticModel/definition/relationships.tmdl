@@ -1,0 +1,21 @@
+relationship sales_date
+	fromColumn: Sales.Date
+	toColumn: Date.Date
+
+relationship sales_product
+	crossFilteringBehavior: bothDirections
+	fromColumn: Sales.'Product key'
+	toColumn: Product.'Product key'
+
+relationship sales_store
+	fromColumn: Sales.'Store key'
+	toColumn: Store.'Store key'
+
+relationship target_date
+	fromColumn: Target.Date
+	toColumn: Date.Date
+
+relationship target_store
+	fromColumn: Target.'Store key'
+	toColumn: Store.'Store key'
+

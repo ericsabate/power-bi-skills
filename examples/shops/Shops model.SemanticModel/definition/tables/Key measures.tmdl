@@ -1,0 +1,61 @@
+/// All the measures.
+table 'Key measures'
+
+	/// Sales without tax.
+	measure Sales = SUM ( 'Sales'[Amount] )
+		formatString: \$#,0
+
+	/// Sales of the same days one year before.
+	measure 'Sales last year' = CALCULATE ( [Sales], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+		formatString: \$#,0
+
+	/// Change in sales against last year.
+	measure 'Sales growth' = DIVIDE ( [Sales] - [Sales last year], [Sales last year] )
+		formatString: 0.0%
+
+	/// Planned sales. Use it by month or longer, not by day.
+	measure 'Sales target' = SUM ( 'Target'[Target amount] )
+		formatString: \$#,0
+
+	/// How far sales are from the target.
+	measure 'Against target' = DIVIDE ( [Sales] - [Sales target], [Sales target] )
+		formatString: 0.0%
+
+	/// Sales minus cost.
+	measure Margin = [Sales] - SUM ( 'Sales'[Cost] )
+		formatString: \$#,0
+
+	/// What is left of each sale after its cost.
+	measure 'Margin %' = DIVIDE ( [Margin], [Sales] )
+		formatString: 0.0%
+
+	/// Units sold.
+	measure 'Units sold' = SUM ( 'Sales'[Units] )
+		formatString: #,0
+
+	/// Units of the same days one year before.
+	measure 'Units last year' = CALCULATE ( [Units sold], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+		formatString: #,0
+
+	/// Change in units against last year.
+	measure 'Units growth' = DIVIDE ( [Units sold] - [Units last year], [Units last year] )
+		formatString: 0.0%
+
+	/// Part of the sales made on Saturday and Sunday.
+	measure 'Weekend share' = CALCULATE ( [Sales], KEEPFILTERS ( 'Date'[Weekday number] >= 6 ) ) / [Sales]
+		formatString: 0.0%
+
+	/// Empty column. Keeps the table visible.
+	column Note
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Note
+
+	partition 'Key measures' = m
+		mode: import
+		source =
+				let
+					Source = #table(type table [Note = text], {})
+				in
+					Source

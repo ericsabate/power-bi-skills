@@ -1,0 +1,32 @@
+/// What you sell.
+table Product
+
+	/// Key of the product.
+	column 'Product key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Product key
+
+	/// Family of products.
+	column Category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Category
+
+	/// Name of the product.
+	column Product
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Product
+
+	partition Product = m
+		mode: import
+		source =
+				let
+					// Invented data. Change Source to your own and keep the column names
+					Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("XdDLbsMgEAXQX0GsWcTOe5tXIyWLqKnUheXF2JkY5ClYgKX07ytwVUF3cM9oxKWqCsEvyrcSNRf8ZL+V7tgAmteiKlO6aPVE5tAHmWeC3hOGeJHGe2mGIWxrDNhH4KXgV9VJr3THBT+g6xnB1xBoldGJjLF/ts7sE4gYhXuwTWbX44E1IzVBtoJ/4MsrQhceMzqpTGxVzDLZEeh+alUUmbyPXUzLf5usBzVtmgv+BvYR694ItGeDmTYtEpkOrJWgbMRlgjuwDbZj/L5ilcDZuClcC373xkKHYdy8YrhJw7tEesZ4m82C+y1WztJ8b8AzC23P6/oH", BinaryEncoding.Base64), Compression.Deflate)), {"Product key", "Category", "Product"}),
+					Typed = Table.TransformColumnTypes(Source, {{"Product key", Int64.Type}, {"Category", type text}, {"Product", type text}}, "en-US")
+				in
+					Typed

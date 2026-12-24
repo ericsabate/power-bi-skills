@@ -14,6 +14,20 @@ Five free skills for Codex, Claude Code, GitHub Copilot and other AI agents. You
 | [power-bi-date-table](power-bi-date-table) | "Add a date table with UK holidays and compare sales with last year." | Adds a date table (holidays of ten countries, working days, financial year) joined to your data, and year to date, last year, growth or last 12 months for your measures. |
 | [pbip-translate](pbip-translate) | "Make a Spanish version of this report. Show me the texts before you apply them." | Collects every text in one list and writes a second project in the new language. Tables and measures keep their names. |
 
+## Try it in a minute
+
+[examples/shops](examples/shops) is a small report with eight faults planted on purpose. Can you see them all?
+
+![A report page with a broken chart, two charts on top of each other, a pale title and a chart past the edge](img/example-faults.jpg)
+
+Download this repository and run the check. It needs Python and nothing else:
+
+```
+python report-check/scripts/report_check.py examples/shops
+```
+
+It finds the eight, three of them inside the model, where the picture doesn't show them. It also lists five charts without alternative text. The answers are in [examples](examples/README.md).
+
 ## Install
 
 **Codex**, in a terminal:
@@ -60,6 +74,6 @@ Report Studio is the paid one. It builds the pages on your own model: menu, filt
 
 ## Ideas and problems
 
-[Open an issue](../../issues) or write to me on [LinkedIn](https://www.linkedin.com/in/ericsabate/).
+If a skill saved you time, a star helps other Power BI people find it. If it got something wrong, that is even more useful: [open an issue](../../issues) or write to me on [LinkedIn](https://www.linkedin.com/in/ericsabate/).
 
 Made by Eric Sabaté Muga. MIT license. Power BI is a trademark of Microsoft. This is an independent project.

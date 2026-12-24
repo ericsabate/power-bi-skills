@@ -1,0 +1,6 @@
+# How Codex shows this skill. Other agents ignore this file.
+interface:
+  display_name: "AI-ready model"
+  short_description: "Prepare a Power BI model for Copilot and agents"
+  brand_color: "#0E7A5A"
+  default_prompt: "Use $ai-ready-model to score this model and draft the missing descriptions."

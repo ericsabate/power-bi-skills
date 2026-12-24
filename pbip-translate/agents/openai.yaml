@@ -1,0 +1,6 @@
+# How Codex shows this skill. Other agents ignore this file.
+interface:
+  display_name: "Translate a Power BI report"
+  short_description: "Make a second report in another language"
+  brand_color: "#0E7A5A"
+  default_prompt: "Use $pbip-translate to make a Spanish version of this report and show me the texts first."

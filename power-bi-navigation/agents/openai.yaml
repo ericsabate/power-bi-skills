@@ -1,0 +1,6 @@
+# How Codex shows this skill. Other agents ignore this file.
+interface:
+  display_name: "Power BI navigation"
+  short_description: "Add a menu to every page of a Power BI report"
+  brand_color: "#0E7A5A"
+  default_prompt: "Use $power-bi-navigation to add a side menu to this report, with a filter panel."

@@ -1,6 +1,6 @@
 # Skills de Power BI para agentes de IA
 
-Cinco skills gratis para Claude Code y GitHub Copilot. Lo pides con tus palabras y el agente revisa o cambia los archivos de tu informe.
+Cinco skills gratis para Codex, Claude Code, GitHub Copilot y otros agentes de IA. Lo pides con tus palabras y el agente revisa o cambia los archivos de tu informe.
 
 [English version](README.md) · [Míralas en la web](https://ericsabate.com/es/skills-power-bi.html)
 
@@ -16,7 +16,16 @@ Cinco skills gratis para Claude Code y GitHub Copilot. Lo pides con tus palabras
 
 ## Instalación
 
-**Claude Code**, en dos líneas:
+**Codex**, en una terminal:
+
+```
+codex plugin marketplace add ericsabate/power-bi-skills
+codex plugin add power-bi-skills@ericsabate
+```
+
+O copia la carpeta de la skill en `~/.agents/skills/`, o en `.agents/skills/` dentro de tu proyecto. Después pide lo que necesitas, o escribe `$` y el nombre de la skill.
+
+**Claude Code**, dentro de una sesión:
 
 ```
 /plugin marketplace add ericsabate/power-bi-skills
@@ -25,17 +34,20 @@ Cinco skills gratis para Claude Code y GitHub Copilot. Lo pides con tus palabras
 
 O copia la carpeta de la skill en `~/.claude/skills/`, o en `.claude/skills/` dentro de tu proyecto.
 
-**GitHub Copilot en VS Code:** cópiala en `.github/skills/` de tu proyecto, o en `~/.copilot/skills/`.
+**GitHub Copilot en VS Code:** copia la carpeta en `.github/skills/` de tu proyecto, o en `~/.copilot/skills/`.
+
+**Otros agentes:** las skills siguen el formato abierto [Agent Skills](https://agentskills.io), un texto y un programa. Copia la carpeta donde tu agente busca las skills. Varios leen `.agents/skills/`.
 
 Necesitas Python 3.9 o posterior, Node 18 o posterior para la tabla calendario, y un informe guardado como proyecto de Power BI (Archivo > Guardar como > PBIP). Ciérralo en Power BI Desktop y guarda una copia antes de empezar.
 
 ## Qué se ha probado
 
-- Las otras cuatro en Power BI Desktop 2.151 en Windows, con los archivos validados con los esquemas públicos de Microsoft.
+- El trabajo lo hacen los programas, que son los mismos para todos los agentes.
+- Codex 0.164 encuentra las cinco skills, instaladas como plugin o copiadas en `.agents/skills/`.
+- report-check, power-bi-navigation, ai-ready-model y pbip-translate se probaron en Power BI Desktop 2.151 en Windows, con los archivos validados con los esquemas públicos de Microsoft.
 - Poner y quitar cada uno de los cinco menús devolvió exactamente los mismos archivos.
 - report-check dio 52 sobre 100 a un primer borrador recargado y 100 a su versión rehecha. La nota es una vara de medir de la skill, no una métrica de Microsoft, y no sabe si tus cifras son correctas.
 - Los botones se comprobaron en los archivos y en Desktop, no en el servicio de Power BI.
-
 - power-bi-date-table se comparó con Power BI Desktop 2.161: 14 tablas calendario de 2.922 días y 80.580 valores de medidas de tiempo, todos iguales a los del programa.
 
 ## Lo mismo sin agente

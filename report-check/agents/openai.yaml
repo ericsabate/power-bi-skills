@@ -1,0 +1,6 @@
+# How Codex shows this skill. Other agents ignore this file.
+interface:
+  display_name: "Report check"
+  short_description: "Find what is broken in a Power BI report"
+  brand_color: "#0E7A5A"
+  default_prompt: "Use $report-check to review this Power BI report and start with what is broken."

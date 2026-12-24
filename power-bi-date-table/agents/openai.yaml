@@ -1,0 +1,6 @@
+# How Codex shows this skill. Other agents ignore this file.
+interface:
+  display_name: "Power BI date table"
+  short_description: "Add a date table and time measures to a model"
+  brand_color: "#0E7A5A"
+  default_prompt: "Use $power-bi-date-table to add a date table and compare sales with last year."

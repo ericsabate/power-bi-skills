@@ -30,6 +30,14 @@ It finds the eight, three of them inside the model, where the picture doesn't sh
 
 ## Install
 
+**Any agent**, in a terminal with Node:
+
+```
+npx skills add ericsabate/power-bi-skills
+```
+
+It asks which skills and which agent. It is a tool of [skills.sh](https://skills.sh), which counts installs anonymously.
+
 **Codex**, in a terminal:
 
 ```

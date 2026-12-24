@@ -30,6 +30,14 @@ Encuentra los ocho, tres de ellos dentro del modelo, donde la imagen no los ense
 
 ## Instalación
 
+**Cualquier agente**, en una terminal con Node:
+
+```
+npx skills add ericsabate/power-bi-skills
+```
+
+Te pregunta qué skills quieres y para qué agente. Es una herramienta de [skills.sh](https://skills.sh), que cuenta las instalaciones de forma anónima.
+
 **Codex**, en una terminal:
 
 ```

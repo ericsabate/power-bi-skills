@@ -220,9 +220,11 @@ def add_menu(r, page, style, o, z=20000):
 
 def add_drawer(r, page, o, fields, btn, z=40000):
     """A Filters button and a panel that slides over the right side. fields: [(table, column, label)]"""
-    W, H = r.pages[page]['width'], r.pages[page]['height']; pw = 300; key = re.sub(r'\W', '', page)[:24]; card, ink, mut = o['card'], o['ink'], o['mut']
+    W, H = r.pages[page]['width'], r.pages[page]['height']
+    rows = max(1, int((H - 176) // 78)); cols = -(-len(fields) // rows); rows = -(-len(fields) // cols); pw = 24 + 276 * cols   # as many columns as it takes: a long list would fall off the page
+    key = re.sub(r'\W', '', page)[:24]; card, ink, mut = o['card'], o['ink'], o['mut']
     op, cl = f'nav_{key}_filters', f'nav_{key}_filters_close'
-    pic = f'nav_drawer_{H}_{len(fields)}.svg'; names = ''.join(f'<text x="52" y="{94 + i * 78}" font-family="Segoe UI,Arial" font-size="13" fill="{mut}">{esc(l)}</text>' for i, (_, _, l) in enumerate(fields))
+    pic = f'nav_drawer_{H}_{len(fields)}.svg'; names = ''.join(f'<text x="{52 + i // rows * 276}" y="{94 + i % rows * 78}" font-family="Segoe UI,Arial" font-size="13" fill="{mut}">{esc(l)}</text>' for i, (_, _, l) in enumerate(fields))
     r.add_image(pic, f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {pw + 28} {H}"><defs><linearGradient id="s"><stop stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs><rect width="28" height="{H}" fill="url(#s)"/><rect x="28" width="{pw}" height="{H}" fill="{card}"/><text x="52" y="46" font-family="Segoe UI Semibold,Segoe UI,Arial" font-size="20" fill="{ink}">{esc(o["t_filters"])}</text>{names}{icon("close", pw - 20, 28, ink, 22)}</svg>')
     r.add_image('nav_filter.svg', f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">{icon("filter", 0, 0, ink)}</svg>')
     x, y, w, h = btn
@@ -231,7 +233,7 @@ def add_drawer(r, page, o, fields, btn, z=40000):
     big = [picture(r, page, 'nav_drawer', (W - pw - 28, 0, pw + 28, H), z + 100, pic, o['t_filters'], hidden=True),
            button(r, page, 'nav_drawer_close', (W - 60, 16, 44, 44), z + 101, '', link('Bookmark', cl, o['t_close']), ink, alt=o['t_close'], hidden=True)]
     for i, (t, c, label) in enumerate(fields):
-        big.append(r.add_visual(page, f'nav_f{i + 1}', 'slicer', (W - pw + 18, 100 + i * 78, pw - 42, 42), z + 110 + i,
+        big.append(r.add_visual(page, f'nav_f{i + 1}', 'slicer', (W - pw + 18 + i // rows * 276, 100 + i % rows * 78, 258, 42), z + 110 + i,
             {'data': [{'properties': {'mode': Q('Dropdown')}}], 'header': [{'properties': {'show': L('false')}}], 'items': [{'properties': {'fontColor': C(ink), 'background': C(card), 'textSize': D(11)}}], **o.get('defaults', {}).get((t, c), {})},
             {'general': [{'properties': {'altText': Q(label)}}]}, True,
             {'queryState': {'Values': {'projections': [{'field': {'Column': {'Expression': {'SourceRef': {'Entity': t}}, 'Property': c}}, 'queryRef': f'{t}.{c}', 'nativeQueryRef': c, 'active': True}]}}},
@@ -311,6 +313,9 @@ def main():
     fs = [tuple(x.strip().split('.', 1)) for x in (a.filters or '').split(',') if '.' in x]; known = fields_of(r)
     if bad := [f'{t}.{c}' for t, c in fs if known and (t, c) not in known]: sys.exit('not in the model: ' + ', '.join(bad) + '. Run inspect to list the fields.')
     if contrast(o['bar'], o['fg']) < 4.5 or contrast(o['active'], o['on']) < 4.5: sys.exit(f'text contrast is under 4.5:1 (bar {contrast(o["bar"], o["fg"]):.1f}, active item {contrast(o["active"], o["on"]):.1f}). Choose another --bar or --accent.')
+    for p in r.visible() if fs else []:   # before touching anything: a report never loses the menu it had
+        W, H = r.pages[p]['width'], r.pages[p]['height']; most = max(1, int((H - 176) // 78)) * int((W * .6 - 24) // 276)
+        if len(fs) > most: sys.exit(f'{len(fs)} filters do not fit on "{r.pages[p]["displayName"]}". Use {most} or fewer.')
     if a.style not in ('tabs', 'dock') and spots(o, GAP + 84)[2] > min(r.pages[p]['height'] for p in r.visible()) - GAP: sys.exit('too many pages for this menu: the list is taller than the page. Use fewer pages or --style tabs.')
     if (r.root / 'nav_state.json').exists(): remove(r); r = Report(a.report)
     state = {}

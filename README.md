@@ -84,10 +84,10 @@ You need Python 3.9 or later, Node 18 or later for the date table, and a report 
 
 - The scripts do the work, and they are the same for every agent.
 - Codex 0.164 finds the five skills, installed as a plugin or copied to `.agents/skills/`.
-- report-check, power-bi-navigation, ai-ready-model and pbip-translate were tried in Power BI Desktop 2.151 on Windows, with the files checked against the public Microsoft schemas.
-- Adding and removing each of the five menus gave back exactly the same files.
-- Each of the 70 rules of report-check has a test with a fault planted on purpose, and the [version for the browser](https://ericsabate.com/power-bi-report-checker.html) has to say the same.
-- report-check gives 69 out of 100 to a crowded first draft and 98 to its remodelled version. The score is a yardstick of the skill, not a Microsoft metric, and it can't tell if your numbers are right.
+- report-check, power-bi-navigation, ai-ready-model and pbip-translate were tried in Power BI Desktop 2.161 on Windows, with the files checked against the public Microsoft schemas.
+- Adding and removing each of the five menus gave back exactly the same files. The five also replace the menu that each template of ericsabate.com brings.
+- Each of the 73 rules of report-check has a test with a fault planted on purpose, and the [version for the browser](https://ericsabate.com/power-bi-report-checker.html) has to say the same.
+- report-check gives 69 out of 100 to a crowded first draft and 100 to its remodelled version. The score is a yardstick of the skill, not a Microsoft metric, and it can't tell if your numbers are right.
 - Buttons were checked in the files and in Desktop, not in the Power BI service.
 - power-bi-date-table was compared with Power BI Desktop 2.161: 14 date tables with 2,922 days each and 80,580 values of time measures, all equal to the ones of the script.
 

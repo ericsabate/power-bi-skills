@@ -68,7 +68,9 @@ Copy the file. In March 2026, the option of Power BI Desktop that removes the Q&
 | `svg-decimal` | A measure that draws an SVG joins numbers and text. For a Spanish or German reader 12.5 becomes 12,5 and the drawing breaks. Use `ROUND(x, 0)` or `FORMAT(x, "0.0", "en-US")` |
 | `tab-order` | The Tab key goes from the highest `tabOrder` to the lowest one. It is easy to write it the wrong way round |
 | `missing-field` | A visual asks for something that is not in the model. `leftover-field` is only a trace in its format |
+| `units-twice` | A format such as `#,0,,.0"M"` already divides by a million. If the visual keeps `labelDisplayUnits` on automatic it divides again and says 0.0MM. Write `1D` in the axis, the labels and the value of the card, or set it once in the theme |
+| `format-comma` | In the format of a measure, the comma divides only just before the decimal point or at the end: `#,0,"K"` and `#,0.0,,"M"` write 12,345,678K and 12,345,678.0,,M. Write `#,0,.0"K"` and `#,0,,.0"M"`, which are also right inside `FORMAT()` |
 | `two-way` | Filters that go both ways give surprising totals and slow the model |
 | `auto-date` | Each date column gets a hidden table. Turn it off and use one date table |
 
-The words and the level of the 70 rules are in `scripts/rules.json`. The same check runs in the browser, with a picture of each page: https://ericsabate.com/power-bi-report-checker.html
+The words and the level of the 73 rules are in `scripts/rules.json`. The same check runs in the browser, with a picture of each page: https://ericsabate.com/power-bi-report-checker.html

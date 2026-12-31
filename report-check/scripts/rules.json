@@ -89,6 +89,36 @@
    "more": "pide {f}"
   }
  },
+ "units-twice": {
+  "level": "bug",
+  "en": {
+   "name": "Thousands or millions counted twice",
+   "why": "The format of the measure already divides, and the visual divides again on its own. Where it should say 3.6M, it says 0.0MM.",
+   "fix": "In the visual, set Display units to None: in the callout value of a card, in the axis and in the data labels of a chart. For the whole report: File > Options and settings > Options > Current file > Regional settings > Default display units to 'none'.",
+   "more": "measure: {x}"
+  },
+  "es": {
+   "name": "Miles o millones contados dos veces",
+   "why": "El formato de la medida ya divide y el gráfico vuelve a dividir por su cuenta. Donde debería poner 3,6M, pone 0,0MM.",
+   "fix": "En el gráfico, pon «Mostrar unidades» en «Ninguno»: en el valor de una tarjeta, y en el eje y las etiquetas de datos. Para todo el informe: Archivo > Opciones y configuración > Opciones > Archivo actual > Configuración regional > Unidades de visualización predeterminadas en \"none\".",
+   "more": "medida: {x}"
+  }
+ },
+ "format-comma": {
+  "level": "bug",
+  "en": {
+   "name": "The format says K or M and does not divide",
+   "why": "In the format of a measure, the comma only divides just before the decimal point or at the end. Here there is something in between, and 12,345,678 reads 12,345,678K.",
+   "fix": "Put the commas before the decimal point: #,0,.0\"K\" for thousands and #,0,,.0\"M\" for millions.",
+   "more": "format: {x}"
+  },
+  "es": {
+   "name": "El formato pone K o M, pero no divide",
+   "why": "En el formato de una medida, la coma solo divide justo antes del punto decimal o al final. Aquí hay algo en medio, y 12.345.678 se lee 12.345.678K.",
+   "fix": "Pon las comas antes del punto decimal: #,0,.0\"K\" para miles y #,0,,.0\"M\" para millones.",
+   "more": "formato: {x}"
+  }
+ },
  "reserved-name": {
   "level": "bug",
   "en": {
@@ -494,6 +524,21 @@
    "more": "empieza en {x}"
   }
  },
+ "typed-axis": {
+  "level": "practice",
+  "en": {
+   "name": "Axis with limits typed by hand",
+   "why": "What falls outside is not drawn, and the chart does not say so. New data can disappear.",
+   "fix": "Delete the minimum and the maximum. If you need them, take them from a measure with the fx button: MAXX(ALLSELECTED(Product), [Sales]).",
+   "more": "typed: {x}"
+  },
+  "es": {
+   "name": "Eje con límites escritos a mano",
+   "why": "Lo que queda fuera no se dibuja y el gráfico no avisa. Los datos nuevos pueden desaparecer.",
+   "fix": "Borra el mínimo y el máximo. Si los necesitas, sácalos de una medida con el botón fx: MAXX(ALLSELECTED(Producto), [Ventas]).",
+   "more": "escrito: {x}"
+  }
+ },
  "small-text": {
   "level": "practice",
   "en": {
@@ -670,7 +715,7 @@
   "es": {
    "name": "Orden del teclado a saltos",
    "why": "Quien usa el teclado o un lector de pantalla recorre la página en un orden raro.",
-   "fix": "Vista > Selección > Orden de tabulación. Tiene una opción que lo iguala al orden visual.",
+   "fix": "Ver > Selección > Orden de tabulación. Tiene una opción que lo iguala al orden visual.",
    "more": "{x} % fuera de sitio"
   }
  },
@@ -694,13 +739,13 @@
   "en": {
    "name": "Two scales in one chart",
    "why": "Where the lines cross depends on how you set the scales, not on the data.",
-   "fix": "Make two charts, one above the other.",
+   "fix": "Same unit: turn the secondary axis off, and both use one scale. If not, two charts, one above the other.",
    "more": ""
   },
   "es": {
    "name": "Dos escalas en un gráfico",
    "why": "El sitio donde se cruzan depende de cómo pongas las escalas, no de los datos.",
-   "fix": "Haz dos gráficos, uno encima del otro.",
+   "fix": "Misma unidad: apaga el eje secundario y los dos usan una escala. Si no, dos gráficos, uno encima del otro.",
    "more": ""
   }
  },
@@ -790,7 +835,7 @@
   "es": {
    "name": "Sin diseño para móvil",
    "why": "En el móvil se encoge la página entera y hay que ampliar.",
-   "fix": "Vista > Diseño para móviles. Ahí puedes crear un primer diseño automático: deja solo lo que importa.",
+   "fix": "Ver > Diseño para móviles. Ahí puedes crear un primer diseño automático: deja solo lo que importa.",
    "more": ""
   }
  },
@@ -955,7 +1000,7 @@
   "es": {
    "name": "Informe sin tema propio",
    "why": "Para cambiar un color hay que ir visual por visual.",
-   "fix": "Vista > Temas, y carga un archivo JSON con tus colores.",
+   "fix": "Ver > Temas, y carga un archivo JSON con tus colores.",
    "more": ""
   }
  },

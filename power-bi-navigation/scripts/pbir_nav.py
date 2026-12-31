@@ -58,7 +58,7 @@ class Report:
         self.pages = {p: self.read(self.d / 'pages' / p / 'page.json') for p in self.meta['pageOrder']}
         self.report = self.read(self.d / 'report.json')
         vis = [json.loads(f.read_text(encoding='utf-8-sig')) for f in self.d.glob('pages/*/visuals/*/visual.json')]
-        self.schema = max((v['$schema'] for v in vis), default=SC + 'visualContainer/2.4.0/schema.json'); self.fronts = {}
+        self.schema = max((v['$schema'] for v in vis), default=SC + 'visualContainer/2.4.0/schema.json'); self.fronts = {}; self.mine = ''   # start of the names of the pictures, for another program that uses this one
     read = staticmethod(lambda f: json.loads(f.read_text(encoding='utf-8-sig')))
     def save(self, f, o):
         f.parent.mkdir(parents=True, exist_ok=True); f.write_text(json.dumps(o, indent=2, ensure_ascii=False), encoding='utf8', newline='\n')
@@ -77,6 +77,7 @@ class Report:
         if page not in self.fronts: self.fronts[page] = 100000 + max((v['position'].get('tabOrder') or 0 for v in self.visuals(page).values() if not v['name'].startswith('nav_') and 'parentGroupName' not in v), default=0)
         return self.fronts[page]
     def add_image(self, name, svg):
+        name = self.mine + name
         (self.root / 'StaticResources/RegisteredResources').mkdir(parents=True, exist_ok=True)
         (self.root / 'StaticResources/RegisteredResources' / name).write_text(svg, encoding='utf8', newline='\n')
         pk = next((p for p in self.report.setdefault('resourcePackages', []) if p['name'] == 'RegisteredResources'), None)
@@ -136,7 +137,7 @@ def button(r, page, name, box, z, label, action, fg, fill=None, hover=None, size
          'shape': [{'properties': {'tileShape': Q('rectangleRounded'), 'roundEdge': L(f'{radius}L')}}, {'properties': {'tileShape': Q('rectangleRounded'), 'roundEdge': L(f'{radius}L')}, 'selector': {'id': 'default'}}]}
     return r.add_visual(page, name, 'actionButton', box, z, o, {**action, 'general': [{'properties': {'altText': Q(alt or label)}}]}, hidden)
 def picture(r, page, name, box, z, item, alt='', action=None, hidden=False):
-    return r.add_visual(page, name, 'image', box, z, {'general': [{'properties': {'imageUrl': {'expr': {'ResourcePackageItem': {'PackageName': 'RegisteredResources', 'PackageType': 1, 'ItemName': item}}}}}]},
+    return r.add_visual(page, name, 'image', box, z, {'general': [{'properties': {'imageUrl': {'expr': {'ResourcePackageItem': {'PackageName': 'RegisteredResources', 'PackageType': 1, 'ItemName': r.mine + item}}}}}]},
                         {**(action or {}), 'general': [{'properties': {'altText': Q(alt)}}]}, hidden)
 def logo_svg(x, y, s, fg, bg, letter):
     return f'<rect x="{x}" y="{y}" width="{s}" height="{s}" rx="9" fill="{fg}"/><text x="{x + s / 2}" y="{y + s * .69}" text-anchor="middle" font-family="Segoe UI Semibold,Segoe UI,Arial" font-size="{s * .52}" fill="{bg}">{letter}</text>'
@@ -249,7 +250,7 @@ def make_room(r, page, left, top, foot=0):
     """Grows the canvas and moves the visuals, so nothing is squeezed. The shape stays close to 16:9."""
     d = r.pages[page]; W, H = d['width'], d['height']; w, h = W + left, H + top + foot; ratio = W / H; dx = left
     if not 1.5 <= w / h <= 1.8:
-        if w / h > ratio: top += 0 if foot else w / ratio - h; h = w / ratio
+        if w / h > ratio: ratio = max(ratio, 16 / 9); top += 0 if foot else w / ratio - h; h = w / ratio
         else: dx += (h * ratio - w) / 2; w = h * ratio
     dx, top = round(dx), round(top)
     for f, v in r.visuals(page).items():
@@ -275,7 +276,12 @@ def options(r, a):
     return {'items': items, 'groups': groups, 'title': a.title or r.root.name.replace('.Report', ''), 'sub': a.subtitle or '', 'bar': bar, 'fg': fg, 'active': accent, 'on': on, 'art': '', 'card': card, 'ink': ink, 'mut': hexes('foregroundNeutralSecondary', ink), 'line': hexes('backgroundLight', '#E9E9E9'), 'hover': hexes('backgroundNeutral', '#DADADA'),
             't_open': 'Abrir menú' if es else 'Open menu', 't_close': 'Cerrar' if es else 'Close', 't_filters': 'Filtros' if es else 'Filters', 't_clear': 'Borrar filtros' if es else 'Clear filters'}
 def remove(r):
-    f = r.root / 'nav_state.json'; st = r.read(f) if f.exists() else {}
+    f = r.root / 'nav_state.json'; st = r.read(f) if f.exists() else {}; had, old, on_bar, lost = bool(st), {}, [], []
+    for p, d in r.pages.items():      # a menu that came inside a template: nobody wrote down where things were, so its bar says how much room it took
+        V = [v for v in r.visuals(p).values() if v['name'].startswith('nav_')]; had = had or bool(V); lost += [x['queryRef'] for v in V for s in v.get('visual', {}).get('query', {}).get('queryState', {}).values() for x in s['projections'] if 'licer' in v['visual']['visualType'] and x['queryRef'] not in lost]; b = next((v['position'] for v in V if v['name'] == 'nav_bar'), None)
+        if p in st or not b: continue
+        if b['x'] < 40 and b['width'] < d['width'] * .35 and b['height'] > d['height'] * .8: old[p] = 'x', 'width', round(b['x'] + b['width'])
+        elif b['y'] < 40 and b['height'] < d['height'] * .2 and b['width'] > d['width'] * .8: old[p] = 'y', 'height', round(b['y'] + b['height'])
     for v in r.d.glob('pages/*/visuals/nav_*'): shutil.rmtree(v)
     for b in r.d.glob('bookmarks/nav_*.bookmark.json'): b.unlink()
     idx = r.d / 'bookmarks/bookmarks.json'
@@ -291,7 +297,17 @@ def remove(r):
             for g, v in r.visuals(p).items():
                 if 'parentGroupName' in v: continue
                 q = v['position']; new = q['x'] - dx, q['y'] - dy; was = (more[0] if more else {}).get(v['name'], new); q['x'], q['y'] = (b if abs(a - b) < .001 else a for a, b in zip(new, was)); r.save(g, v)
-    f.unlink(missing_ok=True); r.finish(); return bool(st)
+    for p, (at, size, n) in old.items():
+        r.pages[p][size] -= n
+        for g, v in r.visuals(p).items():
+            if 'parentGroupName' in v: continue
+            q = v['position']
+            if q[at] + q[size] <= n + 2: v['isHidden'] = True; on_bar.append(f'{v["name"]} ({r.pages[p]["displayName"]})')
+            else: over = max(0, n - q[at]); q[at] += over - n; q[size] -= over
+            r.save(g, v)
+    if on_bar: print('hidden, because they were on the old bar: ' + ', '.join(on_bar) + '. Give them another place, or delete them.')
+    if lost: print('the old menu had these filters: ' + ', '.join(lost) + '. To keep them, use --filters.')
+    f.unlink(missing_ok=True); r.finish(); return had
 def fields_of(r):
     """Checks slicer fields against the model next to the report, when there is one."""
     ref = r.root / 'definition.pbir'; got = set()
@@ -322,7 +338,7 @@ def main():
         W, H = r.pages[p]['width'], r.pages[p]['height']; most = max(1, int((H - 176) // 78)) * int((W * .6 - 24) // 276)
         if len(fs) > most: sys.exit(f'{len(fs)} filters do not fit on "{r.pages[p]["displayName"]}". Use {most} or fewer.')
     if a.style not in ('tabs', 'dock') and spots(o, GAP + 84)[2] > min(r.pages[p]['height'] for p in r.visible()) - GAP: sys.exit('too many pages for this menu: the list is taller than the page. Use fewer pages or --style tabs.')
-    if (r.root / 'nav_state.json').exists(): remove(r); r = Report(a.report)
+    if remove(r): r = Report(a.report)
     state = {}
     for p in r.visible():
         w, h = r.pages[p]['width'], r.pages[p]['height']; before = {v['name']: dict(v['position']) for v in r.visuals(p).values()}

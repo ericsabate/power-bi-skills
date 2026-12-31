@@ -38,7 +38,7 @@ One script writes the menu into the report files. It moves the content and grows
 4. Ask the person to open the project in Desktop. In Desktop, buttons need Ctrl+click. In the service, one click.
 5. Check together: every page opens from the menu, the current page is highlighted, the panel opens and closes.
 
-Running `apply` again replaces the menu. `remove` deletes it and restores page sizes and positions.
+Running `apply` again replaces the menu. `remove` deletes it and restores page sizes and positions. It also works with the menu of a template from ericsabate.com. What was written on the old bar, such as the date of the data, stays hidden and the script says its name: ask where to put it. It also names the filters that the old menu had: put them in `--filters`, so nobody loses one.
 
 ## Good to know
 - Everything the script adds is named `nav_...`. Do not rename it, or `remove` will miss it.

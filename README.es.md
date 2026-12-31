@@ -84,10 +84,10 @@ Necesitas Python 3.9 o posterior, Node 18 o posterior para la tabla calendario, 
 
 - El trabajo lo hacen los programas, que son los mismos para todos los agentes.
 - Codex 0.164 encuentra las cinco skills, instaladas como plugin o copiadas en `.agents/skills/`.
-- report-check, power-bi-navigation, ai-ready-model y pbip-translate se probaron en Power BI Desktop 2.151 en Windows, con los archivos validados con los esquemas públicos de Microsoft.
-- Poner y quitar cada uno de los cinco menús devolvió exactamente los mismos archivos.
-- Cada una de las 70 reglas de report-check tiene su prueba, con un fallo puesto a propósito, y la [versión para el navegador](https://ericsabate.com/es/revisar-informe-power-bi.html) tiene que decir lo mismo.
-- report-check da 69 sobre 100 a un primer borrador recargado y 98 a su versión rehecha. La nota es una vara de medir de la skill, no una métrica de Microsoft, y no sabe si tus cifras son correctas.
+- report-check, power-bi-navigation, ai-ready-model y pbip-translate se probaron en Power BI Desktop 2.161 en Windows, con los archivos validados con los esquemas públicos de Microsoft.
+- Poner y quitar cada uno de los cinco menús devolvió exactamente los mismos archivos. Los cinco también sustituyen el menú que trae cada plantilla de ericsabate.com.
+- Cada una de las 73 reglas de report-check tiene su prueba, con un fallo puesto a propósito, y la [versión para el navegador](https://ericsabate.com/es/revisar-informe-power-bi.html) tiene que decir lo mismo.
+- report-check da 69 sobre 100 a un primer borrador recargado y 100 a su versión rehecha. La nota es una vara de medir de la skill, no una métrica de Microsoft, y no sabe si tus cifras son correctas.
 - Los botones se comprobaron en los archivos y en Desktop, no en el servicio de Power BI.
 - power-bi-date-table se comparó con Power BI Desktop 2.161: 14 tablas calendario de 2.922 días y 80.580 valores de medidas de tiempo, todos iguales a los del programa.
 

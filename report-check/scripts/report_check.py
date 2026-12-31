@@ -17,11 +17,11 @@ from pbi_files import BOX, listed, open_all
 
 RULES = json.loads((pathlib.Path(__file__).parent / 'rules.json').read_text(encoding='utf-8'))
 LEVELS = ('soon', 'bug', 'practice', 'polish'); COST = {'soon': .12, 'bug': .12, 'practice': .05, 'polish': .015}
-OF_MODEL = set('missing-field reserved-name svg-xmlns svg-hash svg-decimal secret divide iferror filter-table plus-zero debug-left auto-sum decimal-key two-way many-to-many auto-date date-table one-table local-path description format number-as-text visible-key asleep measure-with-table column-without-table folders'.split())
+OF_MODEL = set('missing-field units-twice format-comma reserved-name svg-xmlns svg-hash svg-decimal secret divide iferror filter-table plus-zero debug-left auto-sum decimal-key two-way many-to-many auto-date date-table one-table local-path description format number-as-text visible-key asleep measure-with-table column-without-table folders'.split())
 # the words that DAX does not accept as the name of a variable, tested one by one in Power BI Desktop
 RESERVED = set('action add after all alter and append as asc average avg axis before begin blank boolean by cache calculate calculation calculations call caption case cell cells chapters children close column columns contains count create crossjoin cube current date define delete dense desc descendants description dimension dimensions distinct double drop else empty end error evaluate except false filter for freeze from generate global goal group hidden hierarchy id if in insert intersect into is item join key kpi language level levels log max measure median member members min model name natural not null on open or order ordered pages parent path percent properties property rank refresh return rollup row rows scope sections select self session set shape siblings skip start static status sum switch table text then this top topn totals trend true type under union update url use username using value values var variance version visible visual weight when where with xor'.split())
 DECOR = {'shape', 'basicShape', 'textbox', 'image', 'actionButton', 'pageNavigator', 'bookmarkNavigator'}; SLICERS = {'slicer', 'advancedSlicerVisual', 'listSlicer', 'textSlicer'}; CARDS = {'card', 'cardVisual', 'multiRowCard', 'kpi'}
-CHARTS = re.compile(r'^(clustered|stacked|hundredPercentStacked)?(bar|column|area|line)Chart$|^(line\w+ComboChart|pieChart|donutChart|scatterChart|treemap|funnel|waterfallChart|ribbonChart|filledMap|map|azureMap|shapeMap)$', re.I); BARS = re.compile(r'(bar|column|area)Chart$|ComboChart$|^waterfallChart$', re.I)
+CHARTS = re.compile(r'^(clustered|stacked|hundredPercentStacked)?(bar|column|area|line)Chart$|^(line\w+ComboChart|pieChart|donutChart|scatterChart|treemap|funnel|waterfallChart|ribbonChart|filledMap|map|azureMap|shapeMap)$', re.I); AXES = re.compile(r'^(clustered|stacked)?(bar|column|area|line)Chart$|^line\w+ComboChart$|^scatterChart$', re.I); BARS = re.compile(r'(bar|column|area)Chart$|ComboChart$|^waterfallChart$', re.I)
 FRESH = re.compile(r'refresh|updated|up to date|\bdata (as of|until|through|up to)\b|\bas of\b|last (load|update|day of data)|actualiza|refresco|últim[oa] (carga|dato|día con datos)|\bdatos (a|al|hasta)\b', re.I)
 CLEVER = set('sameperiodlastyear dateadd totalytd totalqtd totalmtd datesytd datesqtd datesmtd parallelperiod datesinperiod previousmonth previousyear'.split())
 TEXT = re.compile(r'"[^"]*[A-Za-z]{3}|FORMAT\s*\(|CONCATENATEX|SELECTEDVALUE|USERCULTURE|#[0-9A-Fa-f]{6}', re.I)
@@ -93,6 +93,8 @@ def check_model(M, add, shown):
                 if re.search(r"(?:fill|stroke|stop-color|href)='#", s): say('svg-hash')
                 if r.inside_tag: say('svg-decimal', x=r.inside_tag[0])
             elif kind != 'text' and not m.hidden and not (m.format or m.dynamic) and low(m.name) not in writers and (kind or not TEXT.search(m.x)): say('format')
+            f = lost(m, X)
+            if f: say('format-comma', x=f)
             if not m.doc and not m.hidden: say('description')
     ends = {low(r['from'][0]) + '|' + low(r['from'][1]) for r in M.links}
     for t in T:
@@ -140,12 +142,69 @@ def literal(o):
     return v[1:-1].replace("''", "'") if v[:1] == "'" else v[:-1] if re.fullmatch(r'-?[\d.]+[DLM]', v) else v
 
 
+def by_hand(view, bars):
+    """The limits of an axis that somebody wrote: what falls outside is not drawn. From 0 to 1 or to 100 is a whole percentage, and an axis nobody sees is part of a drawing."""
+    for t in props(view, 'categoryAxis', 'valueAxis'):
+        if off(t): continue
+        a, b = (m and (m[1] or m[2]) for m in (re.fullmatch(r"(-?[\d.]+)|datetime'(\d{4}-\d\d-\d\d).*'", literal(t.get(k)) or '') for k in ('start', 'end'))); day = lambda x: '-' in x[1:]
+        if a and not bars and not day(a) and float(a) > 1 or b and (day(b) or float(b) not in (1, 100)): return f'{a or ""} … {b or ""}'.strip()
+
+
 def props(view, *names):
     """The properties of the formatting cards with these names, the ones of the visual and the ones of its box."""
     return [i.get('properties') or {} for part in (view.get('objects') or {}, view.get('visualContainerObjects') or {}) for n in names for i in listed(part.get(n))]
 
 
 def off(q): return literal(q.get('show')) == 'false'
+
+
+# A format such as #,0,,.0"M" already divides. If the visual keeps its units on automatic it divides again, and a card says 0.0MM.
+# Tried in Power BI Desktop with every kind of visual here
+def divides(f): return bool(re.search(r'[0#],+(?![0#,])', re.sub(r'"[^"]*"|\\.', '', f or '').split(';')[0]))
+def in_short(m): return divides(m.format) or any(divides(x.replace('""', '"')) for x in re.findall(r'"((?:[^"]|"")*)"', m.dynamic or ''))
+AGAIN = {'0', '1000', '1000000', '1000000000', '1000000000000'}
+
+
+# In the format of a measure the comma divides just before the decimal point or at the end, and nowhere else: #,0,"K" writes 12,345,678K.
+# FORMAT, in DAX, also accepts it after the last whole digit. After the decimals it fails in both
+def idle(f, dax=False):
+    s = re.sub(r'"[^"]*"|\\.', '~', f or '')
+    return not re.search(r'[^~#0,.;\s+()€$£%KMBkmb-]' if dax else '[1-9]', s) and any(re.search(r'[0#]\.[0#]+,+(?![0#,])' if dax else r'\.[0#]+,+(?![0#,])|[0#],+(?![0#,.]|\Z)', x) for x in s.split(';'))
+
+
+def lost(m, X):
+    """The first format of a measure that says K or M and does not divide, or None."""
+    words = lambda L: [x[1:-1].replace('""', '"') for x in L]; d = m.dynamic or ''
+    if idle(m.format): return m.format
+    return next((x for x in words(re.findall(r'"(?:[^"]|"")*"', d)) if idle(x, bool(re.search(r'\bformat\s*\(', d, re.I)))), None) or next((x for x in words([x for x in X if x[0] == '"']) if idle(x, True)), None)
+
+
+def twice(w, kind, theme, plain, M):
+    """The first measure that a visual divides twice, or None."""
+    objects = w.get('objects') or {}; styles = theme.get('visualStyles') or {}
+    def at(part, key, ref=None, v=None):      # what the visual says about all its fields, or about one
+        for i in listed(objects.get(part)):
+            s = i.get('selector'); x = (i.get('properties') or {}).get(key)
+            if x is not None and (not s or s.get('id') == 'default' or ref and s.get('metadata') == ref): v = literal(x) or 'fx'
+        return v
+    def themed(part, key): return next((str(whole(q[key])) for k in (kind, '*') for c in (part, '*') for q in listed(inner(styles, k, '*', c)) if key in q), '1' if plain else '0')
+    def bad(role, part, axis=False, key='labelDisplayUnits'):      # an axis writes with the format of its first measure
+        every = listed(inner(w, 'query', 'queryState', role, 'projections'))
+        for f in every[:1] if axis else every:
+            m = M.measure.get(low(inner(f, 'field', 'Measure', 'Property')))
+            if m and in_short(m) and at(part, key, f.get('queryRef'), themed(part, key)) in AGAIN: return m.name
+    def on(part, key='show'): return at(part, key) != 'false'
+    labels = at('labels', 'show') == 'true'
+    if kind == 'card': return bad('Values', 'labels')
+    if kind == 'cardVisual': return bad('Data', 'value') if on('value') else None
+    if kind == 'gauge': return on('calloutValue') and bad('Y', 'calloutValue') or on('labels') and bad('Y', 'labels') or on('target') and bad('TargetValue', 'target') or None
+    if kind == 'treemap': return bad('Values', 'labels') if labels else None
+    if kind in ('pieChart', 'donutChart'): return bad('Y', 'labels') if on('labels') and re.search('data|both|all', at('labels', 'labelStyle') or '', re.I) else None
+    if not AXES.search(kind) and kind != 'waterfallChart': return None
+    return (on('valueAxis') and bad('Y', 'valueAxis', True) or on('valueAxis', 'secShow') and bad('Y2', 'valueAxis', True, 'secLabelDisplayUnits') or kind == 'scatterChart' and on('categoryAxis') and bad('X', 'categoryAxis', True)
+            or labels and kind != 'scatterChart' and (bad('Y', 'labels') or bad('Y2', 'labels')) or None)
+
+
 def colour(o): v = literal(inner(o, 'solid', 'color')); return v if v and HEX.match(v) else None
 def light(h): r, g, b = (int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)); f = lambda c: c / 12.92 if c <= .03928 else ((c + .055) / 1.055) ** 2.4; return .2126 * f(r) + .7152 * f(g) + .0722 * f(b)
 def contrast(a, b): x, y = sorted((light(a), light(b)), reverse=True); return (x + .05) / (y + .05)
@@ -194,7 +253,10 @@ def check_pages(R, M, add, pages):
         for n in walk(o):
             t = inner(n, 'Literal', 'Value')
             if any(isinstance(x, str) and FRESH.search(x) for x in (n.get('value'), inner(n, 'Measure', 'Property') or inner(n, 'Column', 'Property'))) or isinstance(t, str) and t[:1] == "'" and FRESH.search(t): return True
-        return False
+        return any(FRESH.search(t) and (t[0] == '"' or t[0] == '[' and low(column(t)) in M.measure) for m in measures_of(o) for t in lex(m.x))      # or inside a sentence that a measure writes
+    memo = {}
+    def measures_of(o): return [m for n in walk(o) for m in [M.measure.get(low(inner(n, 'Measure', 'Property')))] if m] if M else []
+    def in_words(w): L = measures_of(w.get('query')); return bool(L) and not any('Aggregation' in n for n in walk(w.get('query'))) and all(Reader('', M, '', memo).field(None, m.name) == 'text' for m in L)      # a headline is not one more number
     for id in sorted(ids, key=lambda i: (order.index(i) if i in order else 10 ** 6, i)):
         page, vis = ids[id], V[id]; name = page.get('displayName') or id; W, H = page.get('width') or 1280, page.get('height') or 720; kind_of = page.get('type') or inner(page, 'pageBinding', 'type'); special = kind_of in ('Tooltip', 'Drillthrough'); seen = not special and page.get('visibility') != 'HiddenInViewMode'; opened += seen
         pages.append({'id': id, 'name': name, 'hidden': page.get('visibility') == 'HiddenInViewMode', 'special': kind_of if special else None})
@@ -228,6 +290,7 @@ def check_pages(R, M, add, pages):
                     for f in asks: say('missing-field', n, f=f)
                 for f in keeps:
                     if f not in asks: say('leftover-field', n, f=f)
+            if M and not gone and (x := twice(w, kind, R.theme, inner(F.get('report.json'), 'settings', 'defaultDisplayUnitsToNone') is True, M)): say('units-twice', n, x=x)
             # what Microsoft takes away
             for k, rule in (('qnaVisual', 'qna-visual'), ('scriptVisual', 'r-visual'), ('pythonVisual', 'python-visual'), ('map', 'bing-map'), ('filledMap', 'bing-map')):
                 if kind == k: say(rule, n)
@@ -267,7 +330,7 @@ def check_pages(R, M, add, pages):
             if decor or special: continue
             if not gone:
                 if kind in SLICERS: filters += 1
-                else: data += 1; cards += kind in CARDS
+                else: data += 1; cards += kind in CARDS and not in_words(w)
             if not told and kind not in SLICERS and not gone: say('alt-text', n)
             if gone: continue
             if seen:
@@ -284,6 +347,7 @@ def check_pages(R, M, add, pages):
                 if BARS.search(kind):
                     s = next((s for s in (literal(t.get('start')) for t in props(w, 'valueAxis')) if s and re.fullmatch(r'-?[\d.]+', s) and float(s) > 0), None)
                     if s: say('cut-axis', n, x=whole(float(s)))
+                if AXES.search(kind) and by_hand(w, BARS.search(kind)): say('typed-axis', n, x=by_hand(w, BARS.search(kind)))
                 if fields('Y') and fields('Y2') and not any(literal(t.get('secShow')) == 'false' for t in props(w, 'valueAxis')): say('dual-axis', n)
             if not v.get('parentGroupName'):
                 boxes.append((n, kind, box))
@@ -306,7 +370,7 @@ def check_pages(R, M, add, pages):
             if pairs and wrong / pairs > .2: say('tab-order', x=rounded(wrong / pairs * 100))
     if opened > 3 and not turns: add('no-menu', R.name, {'n': opened})
     if not phone and with_data: add('no-phone', R.name)
-    if not dated and with_data: add('no-date', R.name)
+    if not dated and with_data and (not M or any(c.type == 'dateTime' for t in M.tables if not t.auto for c in t.columns)): add('no-date', R.name)      # a model without dates has nothing to say
     if len(fonts) > 3: add('fonts', R.name, {'n': len(fonts), 'x': ', '.join(fonts[:5])})
     if len(typed) > 24: add('colours', R.name, {'n': len(typed)})
 
@@ -336,7 +400,7 @@ def check(R, M):
     for r in rows: times[r['rule']] = times.get(r['rule'], 0) + 1
     score = 1
     for r, k in times.items(): score *= 1 - COST[RULES[r]['level']] * min(1, .4 + .2 * k)
-    left_out = [r for r in RULES if not (R or r in OF_MODEL) or not (M or r not in OF_MODEL)]
+    left_out = [r for r in RULES if not (R or r in OF_MODEL) or not (M or r not in OF_MODEL) or r == 'units-twice' and not R]
     return {'score': rounded(score * 100), 'findings': rows, 'pages': pages, 'left_out': left_out}
 
 

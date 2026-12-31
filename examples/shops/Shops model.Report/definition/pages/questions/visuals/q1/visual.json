@@ -7,7 +7,7 @@
     "z": 1000,
     "width": 454.67,
     "height": 342,
-    "tabOrder": 1000
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -188,6 +188,19 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Do we sell more than last year? Bar chart of Sales and Sales last year by Month.'"
                 }
               }
             }

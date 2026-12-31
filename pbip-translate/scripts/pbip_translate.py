@@ -11,7 +11,7 @@ The CSV has one row per text and context. Fill the column 'translation'; an empt
 The original project is never changed. Python 3.9+, no extra packages.
 """
 import argparse, csv, json, pathlib, re, sys, uuid
-LETTERS = re.compile(r'[^\W\d_]{2}'); LIT = re.compile(r'"((?:[^"]|"")*)"')
+LETTERS = re.compile(r'[^\W\d_]{2}'); LIT = re.compile(r'#"(?:[^"]|"")*"|"((?:[^"]|"")*)"')
 SVG = re.compile(r'(?<=>)([^<>]*)(?=<)')
 LABELS = {'text', 'altText', 'tooltip', 'titleText', 'legendTitle', 'axisTitle', 'label', 'displayName'}   # formatting properties that hold visible words
 def words(s): return bool(LETTERS.search(s))
@@ -46,7 +46,9 @@ def dax_literal(s, tr, where):
     tail = re.search(r'(?:<text[^<>]*|^[^<>]*)>([^<>]*)$', s)   # the tag may start in the piece before
     if tail and words(tail[1]): s = s[:tail.start(1)] + tr('data', tail[1], where)
     return s
-def quoted(line, f): return LIT.sub(lambda m: '"' + f(m[1].replace('""', '"')).replace('"', '""') + '"', line)
+def quoted(line, f):
+    """Changes the texts of a line. In Power Query #"Name" is a name, not a text: it stays."""
+    return LIT.sub(lambda m: m[0] if m[1] is None else '"' + f(m[1].replace('""', '"')).replace('"', '""') + '"', line)
 
 def tmdl(path, src, tr):
     """Descriptions, calculation items, DAX texts, Power Query values. Object names stay as they are."""
@@ -54,6 +56,7 @@ def tmdl(path, src, tr):
     columns = set(re.findall(r"^\tcolumn (?:'([^']+)'|([^\s=]+))", src, re.M)); columns = {a or b for a, b in columns}
     columns |= set(re.findall(r'(?m)^\t\tsourceColumn: \[?([^\]\n]+)', src))
     columns |= set(re.findall(r'\[([^\[\]=,]+)\]', '\n'.join(re.findall(r'(?ms)^\tpartition .*? = m$.*?(?=^\t\S|\Z)', src))))   # columns used inside Power Query steps
+    if path.name == 'expressions.tmdl': columns |= set(re.findall(r'\[([^\[\]=,"{}]+)\]', src)) | set(re.findall(r'#"([^"]+)"', src)) | set(re.findall(r'[\[,]\s*([A-Za-z][\w ]*?) = ', src))   # the same in shared queries
     for line in src.split('\n'):
         ind = len(line) - len(line.lstrip('\t')); s = line.strip()
         if s.startswith('///'): out.append('\t' * ind + '/// ' + tr('description', s[3:].strip(), table)); continue

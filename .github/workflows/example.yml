@@ -1,0 +1,18 @@
+# Tries the action on the example with eight faults. The list appears in the summary of each run.
+name: Report check
+on: { push: { branches: [main] }, pull_request: {}, workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  example:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Only the list
+        uses: ./
+        with: { path: examples/shops, fail-on: never }
+      - name: It has to stop when something is broken
+        id: broken
+        continue-on-error: true
+        uses: ./
+        with: { path: examples/shops, fail-on: bug }
+      - run: test "${{ steps.broken.outcome }}" = failure

@@ -58,7 +58,7 @@ class Report:
         self.pages = {p: self.read(self.d / 'pages' / p / 'page.json') for p in self.meta['pageOrder']}
         self.report = self.read(self.d / 'report.json')
         vis = [json.loads(f.read_text(encoding='utf-8-sig')) for f in self.d.glob('pages/*/visuals/*/visual.json')]
-        self.schema = max((v['$schema'] for v in vis), default=SC + 'visualContainer/2.4.0/schema.json')
+        self.schema = max((v['$schema'] for v in vis), default=SC + 'visualContainer/2.4.0/schema.json'); self.fronts = {}
     read = staticmethod(lambda f: json.loads(f.read_text(encoding='utf-8-sig')))
     def save(self, f, o):
         f.parent.mkdir(parents=True, exist_ok=True); f.write_text(json.dumps(o, indent=2, ensure_ascii=False), encoding='utf8', newline='\n')
@@ -73,6 +73,9 @@ class Report:
                     f = self.root / 'StaticResources' / pk['name'] / i['path']
                     if f.exists(): return self.read(f)
         return {}
+    def front(self, page):
+        if page not in self.fronts: self.fronts[page] = 100000 + max((v['position'].get('tabOrder') or 0 for v in self.visuals(page).values() if not v['name'].startswith('nav_') and 'parentGroupName' not in v), default=0)
+        return self.fronts[page]
     def add_image(self, name, svg):
         (self.root / 'StaticResources/RegisteredResources').mkdir(parents=True, exist_ok=True)
         (self.root / 'StaticResources/RegisteredResources' / name).write_text(svg, encoding='utf8', newline='\n')
@@ -82,8 +85,9 @@ class Report:
     def add_visual(self, page, name, typ, box, z, objects=None, vco=None, hidden=False, query=None, extra=None):
         base = {'background': [{'properties': {'show': L('false')}}], 'dropShadow': [{'properties': {'show': L('false')}}], 'border': [{'properties': {'show': L('false')}}], 'title': [{'properties': {'show': L('false')}}],
                 'padding': [{'properties': {k: D(0) for k in ('top', 'bottom', 'left', 'right')}}]}
-        x, y, w, h = box
-        v = {'$schema': self.schema, 'name': name, 'position': {'x': x, 'y': y, 'z': z, 'width': w, 'height': h, 'tabOrder': z},
+        x, y, w, h = box; alt = ((((vco or {}).get('general') or [{}])[0].get('properties', {}).get('altText') or {}).get('expr') or {}).get('Literal', {}).get('Value', "''")
+        tab = -z if typ == 'image' and alt == "''" else self.front(page) - z      # the Tab key goes from the highest number to the lowest one: first the menu, then the page. A picture without a text stays out
+        v = {'$schema': self.schema, 'name': name, 'position': {'x': x, 'y': y, 'z': z, 'width': w, 'height': h, 'tabOrder': tab},
              'visual': {'visualType': typ, **({'query': query} if query else {}), 'objects': objects or {}, 'visualContainerObjects': {**base, **(vco or {})}, **(extra or {}), 'drillFilterOtherVisuals': True}}
         if hidden: v['isHidden'] = True
         self.save(self.d / 'pages' / page / 'visuals' / name / 'visual.json', v); return name
@@ -281,11 +285,12 @@ def remove(r):
     for pk in r.report.get('resourcePackages', []):
         for i in [i for i in pk['items'] if i['name'].startswith('nav_')]:
             pk['items'].remove(i); (r.root / 'StaticResources' / pk['name'] / i['path']).unlink(missing_ok=True)
-    for p, (w, h, dx, dy) in st.items():
+    for p, (w, h, dx, dy, *more) in st.items():
         if p in r.pages:
             r.pages[p]['width'], r.pages[p]['height'] = w, h
             for g, v in r.visuals(p).items():
-                if 'parentGroupName' not in v: v['position']['x'] -= dx; v['position']['y'] -= dy; r.save(g, v)
+                if 'parentGroupName' in v: continue
+                q = v['position']; new = q['x'] - dx, q['y'] - dy; was = (more[0] if more else {}).get(v['name'], new); q['x'], q['y'] = (b if abs(a - b) < .001 else a for a, b in zip(new, was)); r.save(g, v)
     f.unlink(missing_ok=True); r.finish(); return bool(st)
 def fields_of(r):
     """Checks slicer fields against the model next to the report, when there is one."""
@@ -326,8 +331,7 @@ def main():
         add_menu(r, p, a.style, o)
         if free >= 48: page_name(r, p, dx + 24, top + (free - 40) // 2 + 4, 40, o)
         if fs: add_drawer(r, p, o, [(t, c, c) for t, c in fs], (r.pages[p]['width'] - 140, top + (free - 40) // 2 + 4, 116, 40))
-        after = next((v for v in r.visuals(p).values() if v['name'] in before and 'parentGroupName' not in v), None)
-        state[p] = [w, h, *((after['position']['x'] - before[after['name']]['x'], after['position']['y'] - before[after['name']]['y']) if after else (0, 0))]
+        state[p] = [w, h, dx, head, {n: [q['x'], q['y']] for n, q in before.items() if q['x'] + dx - dx != q['x'] or q['y'] + head - head != q['y']}]      # the last one: positions with decimals, to give them back to the last digit
     r.save(r.root / 'nav_state.json', state); r.finish()
     print(f'{a.style} menu added to {len(state)} pages' + (f', filter panel with {len(fs)} fields' if fs else '') + '. Reload the report in Power BI Desktop. In edit view, use Ctrl+click on the buttons.')
 if __name__ == '__main__': main()

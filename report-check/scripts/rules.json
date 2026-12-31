@@ -1,0 +1,1052 @@
+{
+ "qna-visual": {
+  "level": "soon",
+  "en": {
+   "name": "Q&A visual",
+   "why": "Microsoft retires Q&A in February 2027. From then on this visual stops answering.",
+   "fix": "See what people asked here. Put a chart with a slicer, or a button that opens Copilot if you have it. Copy the file before you accept the clean-up that Desktop offers.",
+   "more": ""
+  },
+  "es": {
+   "name": "Visual de Q&A (preguntas y respuestas)",
+   "why": "Microsoft retira Q&A en febrero de 2027. Desde entonces este visual deja de responder.",
+   "fix": "Mira qué preguntaba la gente aquí. Pon un gráfico con un segmentador, o un botón que abra Copilot si lo tienes. Copia el archivo antes de aceptar la limpieza que ofrece Desktop.",
+   "more": ""
+  }
+ },
+ "qna-button": {
+  "level": "soon",
+  "en": {
+   "name": "Button that opens Q&A",
+   "why": "The window it opens goes away in February 2027.",
+   "fix": "Delete it or give it another action. Do it by hand and with a copy of the file.",
+   "more": ""
+  },
+  "es": {
+   "name": "Botón que abre Q&A",
+   "why": "La ventana que abre desaparece en febrero de 2027.",
+   "fix": "Bórralo o dale otra acción. Hazlo a mano y con una copia del archivo.",
+   "more": ""
+  }
+ },
+ "r-visual": {
+  "level": "soon",
+  "en": {
+   "name": "R visual",
+   "why": "R visuals retire in May 2027. They also stop in reports that are already published.",
+   "fix": "Build it again with a Power BI visual or with Deneb. What R calculates can move to Power Query, to DAX or to a Fabric notebook.",
+   "more": ""
+  },
+  "es": {
+   "name": "Visual de R",
+   "why": "Los visuales de R se retiran en mayo de 2027. También se paran en los informes ya publicados.",
+   "fix": "Hazlo de nuevo con un visual de Power BI o con Deneb. Lo que R calcula puede pasar a Power Query, a DAX o a un cuaderno de Fabric.",
+   "more": ""
+  }
+ },
+ "python-visual": {
+  "level": "soon",
+  "en": {
+   "name": "Python visual",
+   "why": "Python visuals retire in May 2027. They also stop in reports that are already published.",
+   "fix": "Build it again with a Power BI visual or with Deneb. Python scripts in Power Query are not affected.",
+   "more": ""
+  },
+  "es": {
+   "name": "Visual de Python",
+   "why": "Los visuales de Python se retiran en mayo de 2027. También se paran en los informes ya publicados.",
+   "fix": "Hazlo de nuevo con un visual de Power BI o con Deneb. Los scripts de Python de Power Query no se tocan.",
+   "more": ""
+  }
+ },
+ "r-custom": {
+  "level": "soon",
+  "en": {
+   "name": "Third-party visual made with R",
+   "why": "It uses R underneath, so it stops in May 2027 like the others.",
+   "fix": "Ask its author for a version without R, or change it for a Power BI visual.",
+   "more": ""
+  },
+  "es": {
+   "name": "Visual de terceros hecho con R",
+   "why": "Por dentro usa R, así que se para en mayo de 2027 como los demás.",
+   "fix": "Pide a su autor una versión sin R o cámbialo por un visual de Power BI.",
+   "more": ""
+  }
+ },
+ "missing-field": {
+  "level": "bug",
+  "en": {
+   "name": "Field that is not in the model",
+   "why": "It asks for something that was deleted or renamed. The reader sees an error.",
+   "fix": "Put the right field, or delete what asks for it.",
+   "more": "asks for {f}"
+  },
+  "es": {
+   "name": "Campo que no está en el modelo",
+   "why": "Pide algo que se borró o cambió de nombre. Quien lo lee ve un error.",
+   "fix": "Pon el campo correcto o quita lo que lo pide.",
+   "more": "pide {f}"
+  }
+ },
+ "reserved-name": {
+  "level": "bug",
+  "en": {
+   "name": "Variable with a forbidden name",
+   "why": "DAX keeps that word for itself and the measure fails.",
+   "fix": "Change the name. An underscore in front is enough: _Date.",
+   "more": "VAR {x}"
+  },
+  "es": {
+   "name": "Variable con un nombre prohibido",
+   "why": "DAX se guarda esa palabra para él y la medida falla.",
+   "fix": "Cambia el nombre. Basta con un guion bajo delante: _Date.",
+   "more": "VAR {x}"
+  }
+ },
+ "svg-xmlns": {
+  "level": "bug",
+  "en": {
+   "name": "Image without xmlns",
+   "why": "Without xmlns='http://www.w3.org/2000/svg' the image stays blank.",
+   "fix": "Add it to the <svg> tag.",
+   "more": ""
+  },
+  "es": {
+   "name": "Imagen sin xmlns",
+   "why": "Sin xmlns='http://www.w3.org/2000/svg' la imagen sale en blanco.",
+   "fix": "Añádelo a la etiqueta <svg>.",
+   "more": ""
+  }
+ },
+ "svg-hash": {
+  "level": "bug",
+  "en": {
+   "name": "# inside an image",
+   "why": "In an image written in DAX, the # cuts the address and the drawing breaks.",
+   "fix": "Write %23 where you have #.",
+   "more": ""
+  },
+  "es": {
+   "name": "# dentro de una imagen",
+   "why": "En una imagen escrita en DAX, la # corta la dirección y el dibujo se rompe.",
+   "fix": "Escribe %23 donde tienes #.",
+   "more": ""
+  }
+ },
+ "svg-decimal": {
+  "level": "bug",
+  "en": {
+   "name": "Decimals inside an image",
+   "why": "In Spanish, German or French the number is written with a comma and the drawing breaks.",
+   "fix": "Round it with ROUND(x, 0), or write FORMAT(x, \"0.0\", \"en-US\").",
+   "more": "{x}"
+  },
+  "es": {
+   "name": "Decimales dentro de una imagen",
+   "why": "En español, alemán o francés el número se escribe con coma y el dibujo se rompe.",
+   "fix": "Redondéalo con ROUND(x, 0) o escribe FORMAT(x, \"0.0\", \"en-US\").",
+   "more": "{x}"
+  }
+ },
+ "dead-link": {
+  "level": "bug",
+  "en": {
+   "name": "Button to a page that does not exist",
+   "why": "The page was deleted and the click goes nowhere.",
+   "fix": "Choose another page in the action of the button.",
+   "more": "to {x}"
+  },
+  "es": {
+   "name": "Botón a una página que no existe",
+   "why": "La página se borró y el clic no lleva a ningún sitio.",
+   "fix": "Elige otra página en la acción del botón.",
+   "more": "a {x}"
+  }
+ },
+ "dead-mark": {
+  "level": "bug",
+  "en": {
+   "name": "Button to a bookmark that does not exist",
+   "why": "The bookmark was deleted and the click does nothing.",
+   "fix": "Choose another bookmark in the action of the button.",
+   "more": "to {x}"
+  },
+  "es": {
+   "name": "Botón a un marcador que no existe",
+   "why": "El marcador se borró y el clic no hace nada.",
+   "fix": "Elige otro marcador en la acción del botón.",
+   "more": "a {x}"
+  }
+ },
+ "empty-link": {
+  "level": "bug",
+  "en": {
+   "name": "Button without a destination",
+   "why": "It has an action, but it does not say where to go.",
+   "fix": "Choose the destination, or turn the action off.",
+   "more": ""
+  },
+  "es": {
+   "name": "Botón sin destino",
+   "why": "Tiene una acción, pero no dice a dónde va.",
+   "fix": "Elige el destino o apaga la acción.",
+   "more": ""
+  }
+ },
+ "dead-interaction": {
+  "level": "bug",
+  "en": {
+   "name": "Interaction with a deleted visual",
+   "why": "The page keeps an interaction with a visual that is gone, and it can stop loading data.",
+   "fix": "In the project files, delete that entry from visualInteractions in page.json.",
+   "more": "{x}"
+  },
+  "es": {
+   "name": "Interacción con un visual borrado",
+   "why": "La página guarda una interacción con un visual que ya no está, y puede dejar de cargar datos.",
+   "fix": "En los archivos del proyecto, borra esa entrada de visualInteractions en page.json.",
+   "more": "{x}"
+  }
+ },
+ "off-page": {
+  "level": "bug",
+  "en": {
+   "name": "Visual outside the page",
+   "why": "A part is cut off and nobody sees it.",
+   "fix": "Move it or make it smaller.",
+   "more": "{x} px outside"
+  },
+  "es": {
+   "name": "Visual fuera de la página",
+   "why": "Una parte queda cortada y no se ve.",
+   "fix": "Muévelo o hazlo más pequeño.",
+   "more": "{x} px fuera"
+  }
+ },
+ "secret": {
+  "level": "bug",
+  "en": {
+   "name": "Password or key in a query",
+   "why": "Anyone who has the file can read it.",
+   "fix": "Change that key today. Then keep the credential in the data source settings, not in the text.",
+   "more": ""
+  },
+  "es": {
+   "name": "Contraseña o clave en una consulta",
+   "why": "Quien tenga el archivo puede leerla.",
+   "fix": "Cambia esa clave hoy mismo. Después guarda la credencial en la configuración del origen de datos, no en el texto.",
+   "more": ""
+  }
+ },
+ "bing-map": {
+  "level": "practice",
+  "en": {
+   "name": "Bing map",
+   "why": "Microsoft will retire Bing maps. They still work and there is no date yet.",
+   "fix": "Turn it into an Azure map: select it and choose Upgrade maps.",
+   "more": ""
+  },
+  "es": {
+   "name": "Mapa de Bing",
+   "why": "Microsoft va a retirar los mapas de Bing. Aún funcionan y no hay fecha.",
+   "fix": "Conviértelo en un mapa de Azure: selecciónalo y elige Actualizar mapas.",
+   "more": ""
+  }
+ },
+ "dead-tooltip": {
+  "level": "practice",
+  "en": {
+   "name": "Tooltip page that does not exist",
+   "why": "The page was deleted, so that tooltip no longer opens.",
+   "fix": "Choose another page in Format > General > Tooltips.",
+   "more": "{x}"
+  },
+  "es": {
+   "name": "Página de tooltip que no existe",
+   "why": "La página se borró y ese tooltip ya no se abre.",
+   "fix": "Elige otra página en Formato > General > Información sobre herramientas.",
+   "more": "{x}"
+  }
+ },
+ "divide": {
+  "level": "practice",
+  "en": {
+   "name": "Division with /",
+   "why": "If the second number is zero or empty, the result is Infinity or NaN.",
+   "fix": "Use DIVIDE(a, b).",
+   "more": ""
+  },
+  "es": {
+   "name": "División con /",
+   "why": "Si el segundo número es cero o está vacío, el resultado es Infinito o NaN.",
+   "fix": "Usa DIVIDE(a, b).",
+   "more": ""
+  }
+ },
+ "iferror": {
+  "level": "practice",
+  "en": {
+   "name": "IFERROR in a measure",
+   "why": "It hides real errors and makes the query slower.",
+   "fix": "Check the exact case: DIVIDE for a division, ISBLANK for an empty value.",
+   "more": ""
+  },
+  "es": {
+   "name": "IFERROR en una medida",
+   "why": "Esconde errores de verdad y hace más lenta la consulta.",
+   "fix": "Comprueba el caso exacto: DIVIDE para una división, ISBLANK para un vacío.",
+   "more": ""
+  }
+ },
+ "filter-table": {
+  "level": "practice",
+  "en": {
+   "name": "FILTER over a whole table",
+   "why": "It carries every column of the table and slows the measure down.",
+   "fix": "Filter only the column: CALCULATE([Sales], Product[Colour] = \"Red\").",
+   "more": ""
+  },
+  "es": {
+   "name": "FILTER sobre una tabla entera",
+   "why": "Arrastra todas las columnas de la tabla y hace lenta la medida.",
+   "fix": "Filtra solo la columna: CALCULATE([Ventas], Producto[Color] = \"Rojo\").",
+   "more": ""
+  }
+ },
+ "plus-zero": {
+  "level": "practice",
+  "en": {
+   "name": "+ 0 in a measure of a chart or table",
+   "why": "It turns blanks into zeros, so Power BI calculates and shows rows without data.",
+   "fix": "Take it out. If a card needs a zero, keep it only in the measure of that card.",
+   "more": ""
+  },
+  "es": {
+   "name": "+ 0 en una medida de un gráfico o tabla",
+   "why": "Convierte los vacíos en ceros, y Power BI calcula y enseña filas sin datos.",
+   "fix": "Quítalo. Si una tarjeta necesita un cero, déjalo solo en la medida de esa tarjeta.",
+   "more": ""
+  }
+ },
+ "debug-left": {
+  "level": "practice",
+  "en": {
+   "name": "EVALUATEANDLOG left inside",
+   "why": "It is a tool to look for errors, and it works on every query.",
+   "fix": "Take it out before you publish.",
+   "more": ""
+  },
+  "es": {
+   "name": "EVALUATEANDLOG olvidado",
+   "why": "Es una ayuda para buscar errores y trabaja en cada consulta.",
+   "fix": "Quítalo antes de publicar.",
+   "more": ""
+  }
+ },
+ "auto-sum": {
+  "level": "practice",
+  "en": {
+   "name": "Year or code that adds itself up",
+   "why": "When you drag it to a visual, Power BI adds the years or the codes.",
+   "fix": "Select the column and choose Summarization > Don't summarize.",
+   "more": ""
+  },
+  "es": {
+   "name": "Año o código que se suma solo",
+   "why": "Al arrastrarlo a un visual, Power BI suma los años o los códigos.",
+   "fix": "Selecciona la columna y elige Resumen > No resumir.",
+   "more": ""
+  }
+ },
+ "decimal-key": {
+  "level": "practice",
+  "en": {
+   "name": "Key stored as a decimal",
+   "why": "It takes more space, and two keys that look equal may not match.",
+   "fix": "Change its type to whole number.",
+   "more": ""
+  },
+  "es": {
+   "name": "Clave guardada como decimal",
+   "why": "Ocupa más, y dos claves que parecen iguales pueden no coincidir.",
+   "fix": "Cambia el tipo a número entero.",
+   "more": ""
+  }
+ },
+ "two-way": {
+  "level": "practice",
+  "en": {
+   "name": "Relationship that filters both ways",
+   "why": "It can give two answers to one question, and it is slower.",
+   "fix": "Leave one direction. If it is on purpose, write why in its description.",
+   "more": ""
+  },
+  "es": {
+   "name": "Relación que filtra en los dos sentidos",
+   "why": "Puede dar dos respuestas a una pregunta, y es más lenta.",
+   "fix": "Deja un solo sentido. Si es a propósito, escribe el motivo en su descripción.",
+   "more": ""
+  }
+ },
+ "many-to-many": {
+  "level": "practice",
+  "en": {
+   "name": "Many-to-many relationship",
+   "why": "The total may not be the sum of the rows, and few people know why.",
+   "fix": "Add a table with one row for each value between the two.",
+   "more": ""
+  },
+  "es": {
+   "name": "Relación de muchos a muchos",
+   "why": "El total puede no ser la suma de las filas, y casi nadie sabe por qué.",
+   "fix": "Pon en medio una tabla con una fila por valor.",
+   "more": ""
+  }
+ },
+ "auto-date": {
+  "level": "practice",
+  "en": {
+   "name": "Automatic date tables",
+   "why": "Power BI keeps a hidden calendar for each date column. The file grows and each date goes its own way.",
+   "fix": "Turn off Auto date/time in Options > Data load, and use one calendar.",
+   "more": "{n} hidden tables"
+  },
+  "es": {
+   "name": "Tablas de fechas automáticas",
+   "why": "Power BI guarda un calendario oculto por cada columna de fecha. El archivo crece y cada fecha va por su lado.",
+   "fix": "Apaga Fecha y hora automáticas en Opciones > Carga de datos, y usa un solo calendario.",
+   "more": "{n} tablas ocultas"
+  }
+ },
+ "date-table": {
+  "level": "practice",
+  "en": {
+   "name": "Calendar without its mark",
+   "why": "Some measures compare periods and no table is marked as the date table. Some comparisons can fail.",
+   "fix": "Select your calendar and choose Table tools > Mark as date table.",
+   "more": ""
+  },
+  "es": {
+   "name": "Calendario sin marcar",
+   "why": "Hay medidas que comparan periodos y ninguna tabla está marcada como tabla de fechas. Algunas comparaciones pueden fallar.",
+   "fix": "Selecciona tu calendario y elige Herramientas de tablas > Marcar como tabla de fechas.",
+   "more": ""
+  }
+ },
+ "one-table": {
+  "level": "practice",
+  "en": {
+   "name": "Everything in one table",
+   "why": "One wide table takes more space and makes each measure harder.",
+   "fix": "Split it: one table with what happens (sales) and others with what describes it (product, customer, date).",
+   "more": "{n} columns"
+  },
+  "es": {
+   "name": "Todo en una tabla",
+   "why": "Una tabla muy ancha ocupa más y complica cada medida.",
+   "fix": "Sepárala: una tabla con lo que pasa (ventas) y otras con lo que lo describe (producto, cliente, fecha).",
+   "more": "{n} columnas"
+  }
+ },
+ "local-path": {
+  "level": "practice",
+  "en": {
+   "name": "Data in a folder of one computer",
+   "why": "In the service it does not refresh without a gateway on that computer.",
+   "fix": "Move the files to SharePoint or OneDrive, or put the folder in a parameter.",
+   "more": ""
+  },
+  "es": {
+   "name": "Datos en una carpeta de un ordenador",
+   "why": "En el servicio no se actualiza sin una puerta de enlace en ese ordenador.",
+   "fix": "Lleva los archivos a SharePoint o OneDrive, o pon la carpeta en un parámetro.",
+   "more": ""
+  }
+ },
+ "implicit-measure": {
+  "level": "practice",
+  "en": {
+   "name": "Column added up without a measure",
+   "why": "Power BI adds it by itself: you cannot reuse it or explain how it is calculated.",
+   "fix": "Create the measure: Total sales = SUM(Sales[Amount]).",
+   "more": ""
+  },
+  "es": {
+   "name": "Columna sumada sin medida",
+   "why": "Power BI la suma por su cuenta: no puedes reutilizarla ni explicar cómo se calcula.",
+   "fix": "Crea la medida: Total ventas = SUM(Ventas[Importe]).",
+   "more": ""
+  }
+ },
+ "cut-axis": {
+  "level": "practice",
+  "en": {
+   "name": "Bars that do not start at zero",
+   "why": "A small difference looks huge.",
+   "fix": "Set the minimum of the axis to 0.",
+   "more": "starts at {x}"
+  },
+  "es": {
+   "name": "Barras que no empiezan en cero",
+   "why": "Una diferencia pequeña parece enorme.",
+   "fix": "Pon el mínimo del eje en 0.",
+   "more": "empieza en {x}"
+  }
+ },
+ "small-text": {
+  "level": "practice",
+  "en": {
+   "name": "Text under 9 points",
+   "why": "It cannot be read on a projector or on a small laptop.",
+   "fix": "Use 9 points or more.",
+   "more": "{x} points"
+  },
+  "es": {
+   "name": "Texto de menos de 9 puntos",
+   "why": "No se lee en un proyector ni en un portátil pequeño.",
+   "fix": "Usa 9 puntos o más.",
+   "more": "{x} puntos"
+  }
+ },
+ "contrast": {
+  "level": "practice",
+  "en": {
+   "name": "Title with little contrast",
+   "why": "Under 4.5 to 1 many people cannot read it.",
+   "fix": "Make the text darker or the background lighter.",
+   "more": "{x} to 1"
+  },
+  "es": {
+   "name": "Título con poco contraste",
+   "why": "Por debajo de 4,5 a 1 mucha gente no puede leerlo.",
+   "fix": "Oscurece el texto o aclara el fondo.",
+   "more": "{x} a 1"
+  }
+ },
+ "pie": {
+  "level": "practice",
+  "en": {
+   "name": "Pie or donut",
+   "why": "From four parts on, it is hard to tell which one is bigger.",
+   "fix": "Use sorted bars. Keep the pie for two or three parts.",
+   "more": ""
+  },
+  "es": {
+   "name": "Gráfico circular o de anillos",
+   "why": "A partir de cuatro partes cuesta ver cuál es mayor.",
+   "fix": "Usa barras ordenadas. Deja el circular para dos o tres partes.",
+   "more": ""
+  }
+ },
+ "gauge": {
+  "level": "practice",
+  "en": {
+   "name": "Gauge",
+   "why": "It uses a lot of space for one number.",
+   "fix": "A card with the number and the gap to the target says the same.",
+   "more": ""
+  },
+  "es": {
+   "name": "Medidor (velocímetro)",
+   "why": "Gasta mucho sitio para un solo número.",
+   "fix": "Una tarjeta con el número y lo que falta para el objetivo dice lo mismo.",
+   "more": ""
+  }
+ },
+ "rainbow": {
+  "level": "practice",
+  "en": {
+   "name": "Many colours in one chart",
+   "why": "If every bar has its own colour, none stands out.",
+   "fix": "Keep one colour for what matters and leave the rest grey.",
+   "more": "{n} colours"
+  },
+  "es": {
+   "name": "Muchos colores en un gráfico",
+   "why": "Si cada barra tiene su color, no destaca ninguna.",
+   "fix": "Guarda un color para lo que importa y deja el resto en gris.",
+   "more": "{n} colores"
+  }
+ },
+ "raw-title": {
+  "level": "practice",
+  "en": {
+   "name": "Title written by the machine",
+   "why": "It says which fields you dragged, not what to look at.",
+   "fix": "Write what the reader should find there.",
+   "more": "“{x}”"
+  },
+  "es": {
+   "name": "Título escrito por la máquina",
+   "why": "Dice qué campos arrastraste, no qué hay que mirar.",
+   "fix": "Escribe lo que se debe encontrar ahí.",
+   "more": "«{x}»"
+  }
+ },
+ "wide-table": {
+  "level": "practice",
+  "en": {
+   "name": "Table with too many columns",
+   "why": "Nobody reads them all.",
+   "fix": "Leave the ones that lead to a decision and take the rest to a detail page.",
+   "more": "{n} columns"
+  },
+  "es": {
+   "name": "Tabla con demasiadas columnas",
+   "why": "Nadie las lee todas.",
+   "fix": "Deja las que llevan a una decisión y pasa el resto a una página de detalle.",
+   "more": "{n} columnas"
+  }
+ },
+ "overlap": {
+  "level": "practice",
+  "en": {
+   "name": "Visuals that cover each other",
+   "why": "One hides part of the other, and a click can land on the wrong one.",
+   "fix": "Separate them. If it is on purpose, group them.",
+   "more": "{a} and {b}, {x}%"
+  },
+  "es": {
+   "name": "Visuales que se tapan",
+   "why": "Uno esconde parte del otro, y un clic puede caer en el que no es.",
+   "fix": "Sepáralos. Si es a propósito, agrúpalos.",
+   "more": "{a} y {b}, {x} %"
+  }
+ },
+ "alignment": {
+  "level": "practice",
+  "en": {
+   "name": "Edges that almost line up",
+   "why": "The eye notices a difference of 5 pixels.",
+   "fix": "Select them and use Format > Align.",
+   "more": "{n} edges"
+  },
+  "es": {
+   "name": "Bordes que casi se alinean",
+   "why": "El ojo nota una diferencia de 5 píxeles.",
+   "fix": "Selecciónalos y usa Formato > Alinear.",
+   "more": "{n} bordes"
+  }
+ },
+ "filter-space": {
+  "level": "practice",
+  "en": {
+   "name": "Filters that fill the page",
+   "why": "They take the place of the answers.",
+   "fix": "Put them in a panel that opens with a button.",
+   "more": "{x}% of the page"
+  },
+  "es": {
+   "name": "Filtros que llenan la página",
+   "why": "Ocupan el sitio de las respuestas.",
+   "fix": "Ponlos en un panel que se abra con un botón.",
+   "more": "{x} % de la página"
+  }
+ },
+ "no-way-back": {
+  "level": "practice",
+  "en": {
+   "name": "Detail page without a back button",
+   "why": "People get in and cannot see how to leave.",
+   "fix": "Insert > Buttons > Back.",
+   "more": ""
+  },
+  "es": {
+   "name": "Página de detalle sin botón de volver",
+   "why": "Se entra y no se ve cómo salir.",
+   "fix": "Insertar > Botones > Atrás.",
+   "more": ""
+  }
+ },
+ "tab-order": {
+  "level": "practice",
+  "en": {
+   "name": "Keyboard order that jumps around",
+   "why": "People who use the keyboard or a screen reader visit the page in a strange order.",
+   "fix": "View > Selection > Tab order. There is an option that makes it match the visual order.",
+   "more": "{x}% out of place"
+  },
+  "es": {
+   "name": "Orden del teclado a saltos",
+   "why": "Quien usa el teclado o un lector de pantalla recorre la página en un orden raro.",
+   "fix": "Vista > Selección > Orden de tabulación. Tiene una opción que lo iguala al orden visual.",
+   "more": "{x} % fuera de sitio"
+  }
+ },
+ "small-target": {
+  "level": "practice",
+  "en": {
+   "name": "Button or filter that is too small",
+   "why": "Under 24 pixels it is hard to hit, above all with a finger.",
+   "fix": "Make it 24 x 24 pixels or more.",
+   "more": "{x} px"
+  },
+  "es": {
+   "name": "Botón o filtro demasiado pequeño",
+   "why": "Con menos de 24 píxeles cuesta acertar, sobre todo con el dedo.",
+   "fix": "Que mida 24 x 24 píxeles o más.",
+   "more": "{x} px"
+  }
+ },
+ "dual-axis": {
+  "level": "polish",
+  "en": {
+   "name": "Two scales in one chart",
+   "why": "Where the lines cross depends on how you set the scales, not on the data.",
+   "fix": "Make two charts, one above the other.",
+   "more": ""
+  },
+  "es": {
+   "name": "Dos escalas en un gráfico",
+   "why": "El sitio donde se cruzan depende de cómo pongas las escalas, no de los datos.",
+   "fix": "Haz dos gráficos, uno encima del otro.",
+   "more": ""
+  }
+ },
+ "many-cards": {
+  "level": "polish",
+  "en": {
+   "name": "Too many cards",
+   "why": "With more than six numbers, none is the important one.",
+   "fix": "Leave the three or four that lead to a decision.",
+   "more": "{n} cards"
+  },
+  "es": {
+   "name": "Demasiadas tarjetas",
+   "why": "Con más de seis números, ninguno es el importante.",
+   "fix": "Deja los tres o cuatro que llevan a una decisión.",
+   "more": "{n} tarjetas"
+  }
+ },
+ "many-slicers": {
+  "level": "polish",
+  "en": {
+   "name": "Too many filters in sight",
+   "why": "They take space and people do not know where to start.",
+   "fix": "Leave the ones used every day. The rest, in a panel.",
+   "more": "{n} filters"
+  },
+  "es": {
+   "name": "Demasiados filtros a la vista",
+   "why": "Quitan sitio y no se sabe por dónde empezar.",
+   "fix": "Deja los de todos los días. El resto, en un panel.",
+   "more": "{n} filtros"
+  }
+ },
+ "crowded": {
+  "level": "polish",
+  "en": {
+   "name": "Page with too many visuals",
+   "why": "Each one asks for its own data, so the page opens later.",
+   "fix": "Split it in two, or join several cards in one visual.",
+   "more": "{n} visuals"
+  },
+  "es": {
+   "name": "Página con demasiados visuales",
+   "why": "Cada uno pide sus datos, así que la página tarda más en abrirse.",
+   "fix": "Repártela en dos, o junta varias tarjetas en un visual.",
+   "more": "{n} visuales"
+  }
+ },
+ "no-menu": {
+  "level": "polish",
+  "en": {
+   "name": "Many pages without a menu",
+   "why": "It is easy to get lost, above all inside an app.",
+   "fix": "Insert > Buttons > Navigator > Page navigator.",
+   "more": "{n} pages"
+  },
+  "es": {
+   "name": "Muchas páginas sin menú",
+   "why": "Es fácil perderse, sobre todo dentro de una aplicación.",
+   "fix": "Insertar > Botones > Navegador > Navegador de páginas.",
+   "more": "{n} páginas"
+  }
+ },
+ "no-date": {
+  "level": "polish",
+  "en": {
+   "name": "No date of the data",
+   "why": "Nobody knows if the numbers are from today or from last month.",
+   "fix": "Add a small card with the last day that has data.",
+   "more": ""
+  },
+  "es": {
+   "name": "Sin fecha de los datos",
+   "why": "No se sabe si los números son de hoy o del mes pasado.",
+   "fix": "Añade una tarjeta pequeña con el último día que tiene datos.",
+   "more": ""
+  }
+ },
+ "no-phone": {
+  "level": "polish",
+  "en": {
+   "name": "No phone layout",
+   "why": "On a phone the whole page shrinks and people have to zoom in.",
+   "fix": "View > Mobile layout. Auto-create gives you a first version: leave only what matters.",
+   "more": ""
+  },
+  "es": {
+   "name": "Sin diseño para móvil",
+   "why": "En el móvil se encoge la página entera y hay que ampliar.",
+   "fix": "Vista > Diseño para móviles. Ahí puedes crear un primer diseño automático: deja solo lo que importa.",
+   "more": ""
+  }
+ },
+ "auto-title": {
+  "level": "polish",
+  "en": {
+   "name": "Chart without a title of its own",
+   "why": "Power BI writes the names of the fields.",
+   "fix": "Write what the chart answers.",
+   "more": ""
+  },
+  "es": {
+   "name": "Gráfico sin título propio",
+   "why": "Power BI pone los nombres de los campos.",
+   "fix": "Escribe a qué responde el gráfico.",
+   "more": ""
+  }
+ },
+ "alt-text": {
+  "level": "polish",
+  "en": {
+   "name": "Visual without alternative text",
+   "why": "A screen reader only says which type of chart it is.",
+   "fix": "Format > General > Alt text. With a measure it can also say the number.",
+   "more": ""
+  },
+  "es": {
+   "name": "Visual sin texto alternativo",
+   "why": "Un lector de pantalla solo dice qué tipo de gráfico es.",
+   "fix": "Formato > General > Texto alternativo. Con una medida puede decir también el número.",
+   "more": ""
+  }
+ },
+ "description": {
+  "level": "polish",
+  "en": {
+   "name": "Measure without a description",
+   "why": "People and Copilot read it to know what it calculates.",
+   "fix": "Write one line in Model view > Properties > Description.",
+   "more": ""
+  },
+  "es": {
+   "name": "Medida sin descripción",
+   "why": "La leen las personas y Copilot para saber qué calcula.",
+   "fix": "Escribe una línea en Vista de modelo > Propiedades > Descripción.",
+   "more": ""
+  }
+ },
+ "format": {
+  "level": "polish",
+  "en": {
+   "name": "Measure without a number format",
+   "why": "It can show 1234.5678 where people expect 1,235.",
+   "fix": "Choose a format in Measure tools.",
+   "more": ""
+  },
+  "es": {
+   "name": "Medida sin formato de número",
+   "why": "Puede salir 1234,5678 donde se espera 1.235.",
+   "fix": "Elige un formato en Herramientas de medición.",
+   "more": ""
+  }
+ },
+ "number-as-text": {
+  "level": "polish",
+  "en": {
+   "name": "Number turned into text",
+   "why": "FORMAT gives words: 10 goes before 9 when you sort, and charts cannot draw it.",
+   "fix": "Use the format of the measure, fixed or dynamic.",
+   "more": ""
+  },
+  "es": {
+   "name": "Número convertido en texto",
+   "why": "FORMAT devuelve palabras: al ordenar, 10 va antes que 9, y un gráfico no puede dibujarlo.",
+   "fix": "Usa el formato de la medida, fijo o dinámico.",
+   "more": ""
+  }
+ },
+ "visible-key": {
+  "level": "polish",
+  "en": {
+   "name": "Code in sight",
+   "why": "The columns that join tables are not for readers and fill the list of fields.",
+   "fix": "Right-click > Hide in report view.",
+   "more": ""
+  },
+  "es": {
+   "name": "Código a la vista",
+   "why": "Las columnas que unen tablas no son para leer y llenan la lista de campos.",
+   "fix": "Botón derecho > Ocultar en la vista de informes.",
+   "more": ""
+  }
+ },
+ "asleep": {
+  "level": "polish",
+  "en": {
+   "name": "Relationship that nobody uses",
+   "why": "It is inactive and no measure turns it on with USERELATIONSHIP.",
+   "fix": "Use it or delete it.",
+   "more": ""
+  },
+  "es": {
+   "name": "Relación que nadie usa",
+   "why": "Está inactiva y ninguna medida la enciende con USERELATIONSHIP.",
+   "fix": "Úsala o bórrala.",
+   "more": ""
+  }
+ },
+ "measure-with-table": {
+  "level": "polish",
+  "en": {
+   "name": "Measure written with its table",
+   "why": "Sales[Total] looks like a column.",
+   "fix": "Write only [Total].",
+   "more": "{f}"
+  },
+  "es": {
+   "name": "Medida escrita con su tabla",
+   "why": "Ventas[Total] parece una columna.",
+   "fix": "Escribe solo [Total].",
+   "more": "{f}"
+  }
+ },
+ "column-without-table": {
+  "level": "polish",
+  "en": {
+   "name": "Column written without its table",
+   "why": "[Amount] looks like a measure.",
+   "fix": "Write Sales[Amount].",
+   "more": "{f}"
+  },
+  "es": {
+   "name": "Columna escrita sin su tabla",
+   "why": "[Importe] parece una medida.",
+   "fix": "Escribe Ventas[Importe].",
+   "more": "{f}"
+  }
+ },
+ "folders": {
+  "level": "polish",
+  "en": {
+   "name": "Many measures without folders",
+   "why": "It takes time to find one.",
+   "fix": "Put them in display folders by subject.",
+   "more": "{n} measures"
+  },
+  "es": {
+   "name": "Muchas medidas sin carpetas",
+   "why": "Cuesta encontrar una.",
+   "fix": "Ordénalas en carpetas para mostrar, por temas.",
+   "more": "{n} medidas"
+  }
+ },
+ "theme": {
+  "level": "polish",
+  "en": {
+   "name": "Report without a theme of its own",
+   "why": "To change a colour you have to go visual by visual.",
+   "fix": "View > Themes, and load one JSON file with your colours.",
+   "more": ""
+  },
+  "es": {
+   "name": "Informe sin tema propio",
+   "why": "Para cambiar un color hay que ir visual por visual.",
+   "fix": "Vista > Temas, y carga un archivo JSON con tus colores.",
+   "more": ""
+  }
+ },
+ "old-format": {
+  "level": "polish",
+  "en": {
+   "name": "Old report format",
+   "why": "The whole report is one block: you cannot compare versions or work on it as a team.",
+   "fix": "Open it in the latest Power BI Desktop and save it.",
+   "more": ""
+  },
+  "es": {
+   "name": "Formato de informe antiguo",
+   "why": "Todo el informe es un bloque: no se pueden comparar versiones ni trabajar en equipo.",
+   "fix": "Ábrelo en el último Power BI Desktop y guárdalo.",
+   "more": ""
+  }
+ },
+ "fonts": {
+  "level": "polish",
+  "en": {
+   "name": "Too many fonts",
+   "why": "The report looks like a patchwork.",
+   "fix": "Keep one or two, and set them in the theme.",
+   "more": "{n}: {x}"
+  },
+  "es": {
+   "name": "Demasiados tipos de letra",
+   "why": "El informe parece hecho a trozos.",
+   "fix": "Quédate con uno o dos y ponlos en el tema.",
+   "more": "{n}: {x}"
+  }
+ },
+ "colours": {
+  "level": "polish",
+  "en": {
+   "name": "Colours typed by hand",
+   "why": "A change of theme does not touch them.",
+   "fix": "Take them from the theme.",
+   "more": "{n} colours"
+  },
+  "es": {
+   "name": "Colores puestos a mano",
+   "why": "Un cambio de tema no los toca.",
+   "fix": "Cógelos del tema.",
+   "more": "{n} colores"
+  }
+ },
+ "page-name": {
+  "level": "polish",
+  "en": {
+   "name": "Page with a default name",
+   "why": "It does not say what is inside.",
+   "fix": "Name it after the question it answers.",
+   "more": ""
+  },
+  "es": {
+   "name": "Página con el nombre de fábrica",
+   "why": "No dice qué hay dentro.",
+   "fix": "Ponle el nombre de la pregunta que responde.",
+   "more": ""
+  }
+ },
+ "over-edge": {
+  "level": "polish",
+  "en": {
+   "name": "Slightly outside the page",
+   "why": "It goes past the edge by a few pixels.",
+   "fix": "Move it a little.",
+   "more": "{x} px"
+  },
+  "es": {
+   "name": "Un poco fuera de la página",
+   "why": "Se pasa del borde por unos píxeles.",
+   "fix": "Muévelo un poco.",
+   "more": "{x} px"
+  }
+ },
+ "leftover-field": {
+  "level": "polish",
+  "en": {
+   "name": "Trace of a field that is gone",
+   "why": "The order or a colour rule names a deleted field. The visual works, that rule does not.",
+   "fix": "Sort the visual again, or delete the rule.",
+   "more": "{f}"
+  },
+  "es": {
+   "name": "Rastro de un campo borrado",
+   "why": "El orden o una regla de color nombra un campo borrado. El visual funciona, esa regla no.",
+   "fix": "Vuelve a ordenar el visual o borra la regla.",
+   "more": "{f}"
+  }
+ }
+}

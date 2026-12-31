@@ -7,7 +7,7 @@
     "z": 1004,
     "width": 689,
     "height": 342,
-    "tabOrder": 1004
+    "tabOrder": 3996
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -178,6 +178,19 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'What sells at the weekend? Bar chart of Weekend share by Category.'"
                 }
               }
             }

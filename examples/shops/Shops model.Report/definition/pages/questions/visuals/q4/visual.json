@@ -7,7 +7,7 @@
     "z": 1003,
     "width": 689,
     "height": 342,
-    "tabOrder": 1003
+    "tabOrder": 3997
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -192,6 +192,19 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Do we sell more units, or only dearer? Bar chart of Sales growth and Units growth by Category.'"
                 }
               }
             }

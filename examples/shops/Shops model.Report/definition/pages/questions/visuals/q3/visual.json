@@ -7,7 +7,7 @@
     "z": 1002,
     "width": 454.67,
     "height": 342,
-    "tabOrder": 1002
+    "tabOrder": 3998
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -178,6 +178,19 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Where do we really make money? Bar chart of Margin % by Category.'"
                 }
               }
             }

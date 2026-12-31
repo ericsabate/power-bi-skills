@@ -1,0 +1,18 @@
+name: Power BI report check
+description: Reviews the Power BI projects (PBIP) of a repository and stops when something is broken or about to stop working
+author: Eric Sabaté Muga
+branding: { icon: check-square, color: green }
+inputs:
+  path: { description: 'A project, or a folder with several', default: '.' }
+  fail-on: { description: 'soon, bug, practice, polish or a score such as 80. Write never to get only the list', default: bug }
+  lang: { description: 'en or es', default: en }
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env: { WHERE: '${{ inputs.path }}', LIMIT: '${{ inputs.fail-on }}', LANGUAGE_OF_LIST: '${{ inputs.lang }}' }
+      run: |
+        list="$RUNNER_TEMP/report-check.md"; code=0; [ "$LIMIT" = never ] && LIMIT=
+        python3 "$GITHUB_ACTION_PATH/report-check/scripts/report_check.py" "$WHERE" --lang "$LANGUAGE_OF_LIST" --report "$list" ${LIMIT:+--fail-on "$LIMIT"} || code=$?
+        [ -f "$list" ] && cat "$list" >> "$GITHUB_STEP_SUMMARY"
+        exit $code

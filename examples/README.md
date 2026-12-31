@@ -15,4 +15,4 @@ On Windows, keep the folder in a short path such as `C:\reports`. Windows stops 
 | A filter in both directions | Sales and Product | Filters travel where nobody expects them |
 | Years that add up | Date[Year] | A table shows 739,125 instead of 2025 |
 
-The score is 64 out of 100. After you fix the eight it goes up to 98: what is left is the alternative text of the charts.
+The score is 70 out of 100. After you fix the eight it goes up to 98. What is left is a layout for phones and the date of the data.

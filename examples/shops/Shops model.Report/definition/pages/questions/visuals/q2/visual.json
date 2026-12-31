@@ -7,7 +7,7 @@
     "z": 1001,
     "width": 454.67,
     "height": 342,
-    "tabOrder": 1001
+    "tabOrder": 3999
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -178,6 +178,19 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Which stores miss their target? Bar chart of Against target by Store.'"
                 }
               }
             }

@@ -8,7 +8,7 @@ Five free skills for Codex, Claude Code, GitHub Copilot and other AI agents. You
 
 | Skill | You say | What it does |
 | --- | --- | --- |
-| [report-check](report-check) | "Review this report before I send it. Start with what is broken." | Lists what is broken, risky or hard to read, and gives a score out of 100. It only reads. |
+| [report-check](report-check) | "Review this report before I send it. Start with what is broken." | Lists what stops working in 2027, what is broken and what is hard to read, and gives a score out of 100. It reads projects, .pbix and .pbit, one or a whole folder. If you ask, it also puts the Tab key in reading order. |
 | [power-bi-navigation](power-bi-navigation) | "Add a side menu to this report, with a filter panel for region and month." | Adds one of five menus to every page: groups, tree, icons, tabs or dock. It can take it out again and leave the files as they were. |
 | [ai-ready-model](ai-ready-model) | "Is this model ready for Copilot? Fix what is safe and draft the missing descriptions." | Scores the semantic model, hides keys, stops accidental sums and lists what needs a description. |
 | [power-bi-date-table](power-bi-date-table) | "Add a date table with UK holidays and compare sales with last year." | Adds a date table (holidays of ten countries, working days, financial year) joined to your data, and year to date, last year, growth or last 12 months for your measures. |
@@ -26,7 +26,25 @@ Download this repository and run the check. It needs Python and nothing else:
 python report-check/scripts/report_check.py examples/shops
 ```
 
-It finds the eight, three of them inside the model, where the picture doesn't show them. It also lists five charts without alternative text. The answers are in [examples](examples/README.md).
+It finds the eight, three of them inside the model, where the picture doesn't show them. It also tells you that there is no phone layout and no date of the data. The answers are in [examples](examples/README.md).
+
+## Check every change
+
+If your reports are in GitHub as Power BI projects, the same review can run on each pull request. It stops when something is broken or about to stop working, and leaves the list in the summary of the run:
+
+```yaml
+name: Report check
+on: pull_request
+jobs:
+  reports:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ericsabate/power-bi-skills@main
+        with: { path: ., fail-on: bug }
+```
+
+Write `fail-on: 80` to ask for a score, or `never` to get only the list.
 
 ## Install
 
@@ -68,13 +86,14 @@ You need Python 3.9 or later, Node 18 or later for the date table, and a report 
 - Codex 0.164 finds the five skills, installed as a plugin or copied to `.agents/skills/`.
 - report-check, power-bi-navigation, ai-ready-model and pbip-translate were tried in Power BI Desktop 2.151 on Windows, with the files checked against the public Microsoft schemas.
 - Adding and removing each of the five menus gave back exactly the same files.
-- report-check gave 52 out of 100 to a crowded first draft and 100 to its remodelled version. The score is a yardstick of the skill, not a Microsoft metric, and it can't tell if your numbers are right.
+- Each of the 70 rules of report-check has a test with a fault planted on purpose, and the [version for the browser](https://ericsabate.com/power-bi-report-checker.html) has to say the same.
+- report-check gives 69 out of 100 to a crowded first draft and 98 to its remodelled version. The score is a yardstick of the skill, not a Microsoft metric, and it can't tell if your numbers are right.
 - Buttons were checked in the files and in Desktop, not in the Power BI service.
 - power-bi-date-table was compared with Power BI Desktop 2.161: 14 date tables with 2,922 days each and 80,580 values of time measures, all equal to the ones of the script.
 
 ## The same without an agent
 
-These free pages work in the browser: [date table](https://ericsabate.com/power-bi-date-table-generator.html), [time measures](https://ericsabate.com/power-bi-time-intelligence-generator.html), [SVG measures](https://ericsabate.com/power-bi-svg-measure-generator.html) and [themes](https://ericsabate.com/power-bi-theme-generator.html).
+These free pages work in the browser: [report checker](https://ericsabate.com/power-bi-report-checker.html), [unused measures and columns](https://ericsabate.com/power-bi-unused-measures-columns.html), [date table](https://ericsabate.com/power-bi-date-table-generator.html), [time measures](https://ericsabate.com/power-bi-time-intelligence-generator.html), [SVG measures](https://ericsabate.com/power-bi-svg-measure-generator.html) and [themes](https://ericsabate.com/power-bi-theme-generator.html).
 
 ## Want the whole report built?
 

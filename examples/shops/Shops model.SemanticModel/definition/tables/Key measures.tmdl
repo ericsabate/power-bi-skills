@@ -29,7 +29,7 @@ table 'Key measures'
 	measure 'Margin %' = DIVIDE ( [Margin], [Sales] )
 		formatString: 0.0%
 
-	/// Units sold.
+	/// How many pieces were sold. For money, use Sales.
 	measure 'Units sold' = SUM ( 'Sales'[Units] )
 		formatString: #,0
 
